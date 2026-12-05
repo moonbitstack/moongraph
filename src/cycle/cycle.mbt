@@ -394,7 +394,7 @@ pub fn[G : @moongraph.Topology] simple_cycles(graph : G) -> Iter[Array[Int32]] {
     blocked_by: Array::makei(n, fn(_) { ([] : Array[Int32]) }),
     seen: [],
   }
-  Iter::new(fn() { walk.next() })
+  Iter::Iter(fn() { walk.next() })
 }
 
 ///|
@@ -596,7 +596,7 @@ pub fn[G : @moongraph.Topology] chordless_cycles(
     None => 0
   }
   let inner = simple_cycles(graph)
-  Iter::new(fn() { next_chordless(graph, inner, limit) })
+  Iter::Iter(fn() { next_chordless(graph, inner, limit) })
 }
 
 ///|

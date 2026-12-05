@@ -245,7 +245,7 @@ pub fn[G : @moongraph.Topology] spanning_trees(
     frames: [],
     done: false,
   }
-  Iter::new(fn() { walk.next() })
+  Iter::Iter(fn() { walk.next() })
 }
 
 ///|

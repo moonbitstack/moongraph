@@ -1094,7 +1094,7 @@ pub fn[G : @moongraph.Topology] all_simple(
     started: false,
     done: false,
   }
-  Iter::new(fn() { walk.next_nodes() })
+  Iter::Iter(fn() { walk.next_nodes() })
 }
 
 ///|
@@ -1119,7 +1119,7 @@ pub fn[G : @moongraph.Topology] all_simple_edges(
     started: false,
     done: false,
   }
-  Iter::new(fn() { walk.next_edges() })
+  Iter::Iter(fn() { walk.next_edges() })
 }
 
 ///|

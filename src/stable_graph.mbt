@@ -316,7 +316,7 @@ pub fn[N, E] StableGraph::find_edges(
 pub fn[N, E] StableGraph::nodes(self : StableGraph[N, E]) -> Iter[Int32] {
   let total = self.nodes.length()
   let at = [0]
-  Iter::new(fn() {
+  Iter::Iter(fn() {
     while at[0] < total && !self.node_alive[at[0]] {
       at[0] = at[0] + 1
     }
@@ -335,7 +335,7 @@ pub fn[N, E] StableGraph::nodes(self : StableGraph[N, E]) -> Iter[Int32] {
 pub fn[N, E] StableGraph::edges(self : StableGraph[N, E]) -> Iter[Int32] {
   let total = self.alive.length()
   let at = [0]
-  Iter::new(fn() {
+  Iter::Iter(fn() {
     while at[0] < total && !self.alive[at[0]] {
       at[0] = at[0] + 1
     }

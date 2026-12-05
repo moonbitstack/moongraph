@@ -158,12 +158,10 @@ fn cosine(x : Double) -> Double {
 
 ///|
 /// The engine is loaded for its exported functions; it has nothing to run on its own.
-fn main {
-
-}
 
 ///|
 /// The names the page offers, as a JSON array.
+#export_name("graphs")
 pub fn graphs() -> String {
   "[\"grid\",\"tree\",\"petersen\",\"circles\",\"dag\"]"
 }
@@ -172,6 +170,7 @@ pub fn graphs() -> String {
 /// Runs one algorithm on one graph and answers everything the page needs to draw it: the nodes
 /// with their place and their number, the edges with the ones the algorithm chose, and a line of
 /// text that says what was computed.
+#export_name("run")
 pub fn run(
   graph_name : String,
   algorithm : String,
@@ -566,6 +565,7 @@ fn clamp(node : Int32, limit : Int32) -> Int32 {
 /// hands over when a visitor drags across the board. The route comes back as cell numbers, with
 /// its cost and the number of turns it takes, so the page can compare one search against another
 /// on the same board.
+#export_name("run_grid")
 pub fn run_grid(
   algorithm : String,
   width : Int32,

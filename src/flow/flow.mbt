@@ -200,7 +200,7 @@ pub fn[G : @moongraph.Topology] all_min_cuts(
     _ => return Iter::empty()
   }
   let walk = CutWalk::{ net, value, source, sink, n, limit: 1 << n, mask: 0, }
-  Iter::new(fn() { walk.next() })
+  Iter::Iter(fn() { walk.next() })
 }
 
 ///|

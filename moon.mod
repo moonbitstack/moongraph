@@ -1,6 +1,6 @@
 name = "moonbitstack/moongraph"
 
-version = "0.2.1"
+version = "0.2.2"
 
 readme = "README.md"
 
@@ -91,8 +91,8 @@ source = "src"
 
 import {
   "moonbitstack/mooncrypt@0.5.2",
-  "moonbitstack/moonrand@0.2.1",
-  "moonbitstack/moonstl@0.2.1",
-  "moonbitstack/moonxml@0.2.1",
-  "moonbitstack/moonbase@0.5.1",
+  "moonbitstack/moonrand@0.2.2",
+  "moonbitstack/moonstl@0.2.2",
+  "moonbitstack/moonxml@0.2.2",
+  "moonbitstack/moonbase@0.5.2",
 }

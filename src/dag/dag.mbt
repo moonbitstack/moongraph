@@ -261,7 +261,7 @@ pub fn[G : @moongraph.Topology] all_topological_orders(
     prefix: [],
     cursor: Array::make(n, 0),
   }
-  Iter::new(fn() { walk.next() })
+  Iter::Iter(fn() { walk.next() })
 }
 
 ///|

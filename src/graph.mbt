@@ -424,7 +424,7 @@ fn[N, E] Graph::matches(
 pub fn[N, E] Graph::nodes(self : Graph[N, E]) -> Iter[Int32] {
   let total = self.nodes.length()
   let at = [0]
-  Iter::new(fn() {
+  Iter::Iter(fn() {
     if at[0] < total {
       let node = at[0]
       at[0] = node + 1
@@ -440,7 +440,7 @@ pub fn[N, E] Graph::nodes(self : Graph[N, E]) -> Iter[Int32] {
 pub fn[N, E] Graph::edges(self : Graph[N, E]) -> Iter[Int32] {
   let total = self.alive.length()
   let at = [0]
-  Iter::new(fn() {
+  Iter::Iter(fn() {
     while at[0] < total && !self.alive[at[0]] {
       at[0] = at[0] + 1
     }

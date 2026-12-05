@@ -1,6 +1,6 @@
 // The site's engine: the library compiled to JavaScript for the demo page. One entry point,
 // strings in and JSON out, so the page draws what this package computed and nothing else.
-pkgtype(kind: "executable")
+pkgtype(kind: "foreign_library")
 
 import {
   "moonbitstack/moongraph",
@@ -21,10 +21,7 @@ import {
 options(
   supported_targets: "js+wasm-gc",
   link: {
-    "js": { "exports": [ "graphs", "run", "run_grid" ], "format": "esm" },
-    "wasm-gc": {
-      "exports": [ "graphs", "run", "run_grid" ],
-      "use-js-builtin-string": true,
-    },
+    "js": { "format": "esm" },
+    "wasm-gc": { "use-js-builtin-string": true },
   },
 )

@@ -404,7 +404,7 @@ pub fn[G : @moongraph.Topology] dfs_events(
     stack: [(source, 0)],
     started: false,
   }
-  Iter::new(fn() { walk.next() })
+  Iter::Iter(fn() { walk.next() })
 }
 
 ///|
@@ -477,7 +477,7 @@ pub fn[G : @moongraph.Topology] edge_bfs(
     at: 0,
     spot: 0,
   }
-  Iter::new(fn() { walk.next() })
+  Iter::Iter(fn() { walk.next() })
 }
 
 ///|
@@ -562,7 +562,7 @@ pub fn[G : @moongraph.Topology] edge_dfs(
     stack: [],
     spot: 0,
   }
-  Iter::new(fn() { walk.next() })
+  Iter::Iter(fn() { walk.next() })
 }
 
 ///|
