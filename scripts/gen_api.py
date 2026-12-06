@@ -244,7 +244,7 @@ PAGE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>API reference · MoonBit Classic</title>
+<title>API reference · moongraph</title>
 <meta name="description" content="Every public type, value and function in moongraph, package by package.">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
@@ -261,7 +261,7 @@ PAGE = """<!doctype html>
         <circle cx="23" cy="23" r="3.1" fill="currentColor" opacity="0.55"/>
       </svg>
       <span class="brand-text">
-        <span class="brand-line">MoonBit Classic</span>
+        <span class="brand-line">moongraph</span>
         <span class="brand-sub">Graph Algorithm Library</span>
       </span>
     </a>

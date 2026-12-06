@@ -1,5 +1,5 @@
 /* =========================================================================
-   MoonBit Classic · Graph Algorithm Library
+   moongraph · Graph Algorithm Library
 
    An instrument, not a brochure: near-black panels, one signal colour, mono
    readouts, hairline rules, and the board itself as the loudest thing on the
@@ -56,6 +56,33 @@
   --track-head: -0.022em;
   --track-label: 0.18em;
   --lead-body: 1.7;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+
+    --bg: #f6f7f3;
+    --bg-soft: #fbfcf8;
+    --panel: #ffffff;
+    --panel-2: #f2f4ec;
+    --panel-3: #e9ecdf;
+    --line: #dfe3d7;
+    --line-2: #c8cfbc;
+
+    --ink: #0b0f0c;
+    --ink-2: #2a322c;
+    --muted: #5c6760;
+    --faint: #707a72;
+
+    --sig: #47730a;
+    --sig-ink: #f7ffe9;
+    --sig-dim: #6c9a1c;
+    --pulse: #1f45c9;
+    --warm: #a85500;
+
+    --edge: #b9c1b0;
+  }
 }
 
 :root[data-theme="light"] {
@@ -916,14 +943,21 @@ footer .spacer { margin-left: auto; }
   stroke-width: 3.5px;
   stroke-linejoin: round;
 }
+#board .edge-w-bg {
+  fill: color-mix(in srgb, var(--panel) 88%, transparent);
+  stroke: var(--line);
+  stroke-width: 0.75;
+}
 #board .edge-w {
   font-family: var(--mono);
   font-size: 9.5px;
-  fill: var(--muted);
-  paint-order: stroke;
-  stroke: var(--bg-soft);
-  stroke-width: 3px;
-  stroke-linejoin: round;
+  fill: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+#board .node:hover {
+  stroke: var(--sig);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--sig) 45%, transparent));
 }
 
 @media (prefers-reduced-motion: reduce) {

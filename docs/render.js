@@ -52,15 +52,19 @@ export function renderGraph(svg, answer, options = {}) {
       const mx = (a.x + b.x) / 2;
       const my = (a.y + b.y) / 2;
       const upright = Math.abs(b.x - a.x) < Math.abs(b.y - a.y);
-      const wx = upright ? mx + 10 : mx;
-      const wy = upright ? my + 4 : my - 7;
-      parts.push(`<text class="edge-w" x="${wx}" y="${wy}" text-anchor="middle">${edge.w}</text>`);
+      const wx = upright ? mx + 12 : mx;
+      const wy = upright ? my + 4 : my - 8;
+      const label = String(edge.w);
+      const pw = Math.max(18, label.length * 6.5 + 8);
+      parts.push(`<rect class="edge-w-bg" x="${wx - pw / 2}" y="${wy - 10}" width="${pw}" height="14" rx="4"/>`);
+      parts.push(`<text class="edge-w" x="${wx}" y="${wy}" text-anchor="middle">${label}</text>`);
     }
   }
 
   for (const node of answer.nodes) {
+    const tip = node.v ? `node ${node.i}: ${node.v}` : `node ${node.i}`;
     parts.push(`<circle class="node${node.i === source ? " picked" : ""}" data-node="${node.i}"
-      cx="${node.x}" cy="${node.y}" r="10"/>`);
+      cx="${node.x}" cy="${node.y}" r="10.5"><title>${tip}</title></circle>`);
     if (node.v) {
       parts.push(`<text class="label" x="${node.x}" y="${node.y + 28}" text-anchor="middle">${node.v}</text>`);
     }
