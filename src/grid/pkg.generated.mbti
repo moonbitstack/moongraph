@@ -10,6 +10,15 @@ import {
 // Errors
 
 // Types and methods
+pub struct AdStar {
+  grid : Grid
+  start : Int32
+  goal : Int32
+  mut epsilon : Double
+}
+pub fn AdStar::path(Self) -> Array[Int32]?
+pub fn AdStar::replan(Self, Array[Int32], epsilon? : Double) -> Array[Int32]?
+
 pub struct DStar {
   grid : Grid
   mut start : Int32
@@ -29,6 +38,9 @@ pub struct Grid {
   blocked : Array[Bool]
 }
 pub fn Grid::a_star(Self, Int32, Int32) -> Array[Int32]?
+pub fn Grid::ad_star(Self, Int32, Int32, epsilon? : Double) -> AdStar
+pub fn Grid::ara_star(Self, Int32, Int32, epsilon? : Double) -> Array[Int32]?
+pub fn Grid::astar_bi(Self, Int32, Int32) -> Array[Int32]?
 pub fn Grid::bfs(Self, Int32, Int32) -> Array[Int32]?
 pub fn Grid::block(Self, Int32, Int32) -> Unit
 pub fn Grid::blocked_at(Self, Int32) -> Bool
@@ -40,17 +52,29 @@ pub fn Grid::inside(Self, Int32, Int32) -> Bool
 pub fn Grid::is_blocked(Self, Int32, Int32) -> Bool
 pub fn Grid::jps(Self, Int32, Int32) -> Array[Int32]?
 pub fn Grid::line_of_sight(Self, Int32, Int32) -> Bool
+pub fn Grid::lpa_star(Self, Int32, Int32) -> LpaStar
+pub fn Grid::lrta_star(Self, Int32, Int32, max_steps? : Int32) -> Array[Int32]?
 pub fn Grid::neighbors(Self, Int32) -> Array[Int32]
 pub fn Grid::new(Int32, Int32) -> Self
 pub fn Grid::node(Self, Int32, Int32) -> Int32
 pub fn Grid::path_cost(Self, Array[Int32]) -> Double
+pub fn Grid::rtaa_star(Self, Int32, Int32, expansions? : Int32) -> Array[Int32]?
 pub fn Grid::step_cost(Self, Int32, Int32) -> Double
 pub fn Grid::straight_cost(Self, Array[Int32]) -> Double
 pub fn Grid::theta_star(Self, Int32, Int32) -> Array[Int32]?
 pub fn Grid::unblock(Self, Int32, Int32) -> Unit
+pub fn Grid::wavefront(Self, Int32, Int32) -> Array[Int32]?
 pub fn Grid::width(Self) -> Int32
 pub fn Grid::x(Self, Int32) -> Int32
 pub fn Grid::y(Self, Int32) -> Int32
+
+pub struct LpaStar {
+  grid : Grid
+  start : Int32
+  goal : Int32
+}
+pub fn LpaStar::path(Self) -> Array[Int32]?
+pub fn LpaStar::replan(Self, Array[Int32]) -> Array[Int32]?
 
 // Type aliases
 

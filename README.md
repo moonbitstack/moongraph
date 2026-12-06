@@ -130,7 +130,7 @@ lives in the package for its family, so a program that imports one pays for one.
 | `moongraph` | `Graph`, `StableGraph`, `Csr`, `Matrix`, `Keyed`, the traits, the result records |
 | `moongraph/traverse` | breadth-first, depth-first, and iterative deepening (`iddfs`) walks, their trees, layers and events |
 | `moongraph/path` | Dijkstra, Bellman-Ford, Johnson, Floyd-Warshall, A\*, IDA\*, UCS, 0-1 BFS, bidirectional BFS, k shortest, widest, simple routes, contraction hierarchies |
-| `moongraph/grid` | board pathfinding: breadth first, Dijkstra, A\*, jump-point search, any-angle Theta\*, and D\* Lite for a board that changes |
+| `moongraph/grid` | board pathfinding: breadth first, Dijkstra, A\*, bidirectional A\*, Wavefront, LPA\*, ARA\*, LRTA\*, RTAA\*, AD\*, JPS, Theta\*, and D\* Lite |
 | `moongraph/component` | components, strong components in topological order, condensation, vertex/edge biconnected pieces, block-cut tree, bridges, cuts |
 | `moongraph/dsu` | the disjoint-set forest: union, find, and the pieces a graph falls into |
 | `moongraph/sat` | two-variable clauses, and the assignment when one exists |
@@ -149,7 +149,7 @@ lives in the package for its family, so a program that imports one pays for one.
 | `moongraph/op` | unions, products, complements, subgraphs, line graphs, contraction, and the algebraic operators: `nmap`, `emap`, `gmap`, `remove_vertex`, `remove_edge`, `connect`, `closure` |
 | `moongraph/approx` | tours, covers, dominating sets, spanners, treewidth bounds |
 | `moongraph/gen` | the named graphs, and the random families worth having by seed |
-| `moongraph/io` | edge lists, adjacency lists, GML, graph6, sparse6, Pajek |
+| `moongraph/io` | edge lists, adjacency lists, GML, graph6, sparse6, Pajek, GraphSON |
 | `moongraph/incremental` | a flow network you keep: capacity changes, and re-answering from where the last answer ended |
 | `moongraph/io/graphml` | GraphML, on top of an XML parser |
 
