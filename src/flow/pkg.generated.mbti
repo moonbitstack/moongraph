@@ -14,6 +14,8 @@ pub fn[G : @moongraph.Topology] edge_connectivity_pair(G, Int32, Int32) -> Int32
 
 pub fn[G : @moongraph.Topology] edge_disjoint_paths(G, Int32, Int32) -> Array[Array[Int32]]
 
+pub fn feasible_flow_bounds(Int32, Array[BoundedEdge]) -> Array[Double] raise @moongraph.Refused
+
 pub fn[G] flow_cost(G, @moongraph.Flow, cost? : (Int32) -> Double) -> Double
 
 pub fn[G : @moongraph.Topology] gomory_hu(G, capacity? : (Int32) -> Double) -> Array[(Int32, Int32, Double)]
@@ -24,9 +26,13 @@ pub fn[G : @moongraph.Topology] k_edge_components(G, Int32) -> Array[Array[Int32
 
 pub fn[G : @moongraph.Topology] max_flow(G, Int32, Int32, capacity? : (Int32) -> Double, kind? : FlowMethod) -> @moongraph.Flow raise @moongraph.Refused
 
+pub fn max_flow_bounds(Int32, Int32, Int32, Array[BoundedEdge]) -> (Double, Array[Double]) raise @moongraph.Refused
+
 pub fn[G : @moongraph.Topology] max_flow_min_cost(G, Int32, Int32, cost? : (Int32) -> Double, capacity? : (Int32) -> Double) -> @moongraph.Flow raise @moongraph.Refused
 
 pub fn[G : @moongraph.Topology] max_flow_value(G, Int32, Int32, capacity? : (Int32) -> Double) -> Double raise @moongraph.Refused
+
+pub fn[G : @moongraph.Topology] max_weight_closure(G, Array[Double]) -> (Double, Array[Int32]) raise @moongraph.Refused
 
 pub fn[G : @moongraph.Topology] min_cost_flow(G, Array[Double], cost? : (Int32) -> Double, capacity? : (Int32) -> Double) -> @moongraph.Flow raise @moongraph.Refused
 
@@ -35,6 +41,8 @@ pub fn[G : @moongraph.Topology] min_cut(G, Int32, Int32, capacity? : (Int32) -> 
 pub fn[G : @moongraph.Topology] min_cut_global(G, capacity? : (Int32) -> Double) -> @moongraph.Cut
 
 pub fn[G : @moongraph.Topology] min_edge_cut(G) -> Array[Int32]
+
+pub fn min_flow_bounds(Int32, Int32, Int32, Array[BoundedEdge]) -> (Double, Array[Double]) raise @moongraph.Refused
 
 pub fn[G : @moongraph.Topology] min_node_cut(G) -> Array[Int32]
 
@@ -49,12 +57,22 @@ pub fn[G : @moongraph.Topology] split_network(G, Int32, Int32) -> Network
 // Errors
 
 // Types and methods
+pub(all) struct BoundedEdge {
+  from : Int32
+  to : Int32
+  lower : Double
+  upper : Double
+}
+
 pub(all) enum FlowMethod {
   Dinitz
   PushRelabel
   EdmondsKarp
   ShortestAugmenting
   BoykovKolmogorov
+  FordFulkerson
+  Isap
+  Hlpp
 }
 
 pub struct Network {
@@ -70,6 +88,9 @@ pub fn Network::boykov_kolmogorov(Self, Int32, Int32) -> Unit
 pub fn[G : @moongraph.Topology] Network::build(G, (Int32) -> Double) -> Self
 pub fn Network::dinitz(Self, Int32, Int32) -> Unit
 pub fn Network::edmonds_karp(Self, Int32, Int32) -> Unit
+pub fn Network::ford_fulkerson(Self, Int32, Int32) -> Unit
+pub fn Network::hlpp(Self, Int32, Int32) -> Unit
+pub fn Network::isap(Self, Int32, Int32) -> Unit
 pub fn[G] Network::paths(Self, G, Int32, Int32) -> Array[Array[Int32]]
 pub fn Network::paths_split(Self, Int32, Int32) -> Array[Array[Int32]]
 pub fn Network::push_along(Self, Int32, Int32, Double, Array[Int32], Array[Int32]) -> Double

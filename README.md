@@ -128,17 +128,17 @@ lives in the package for its family, so a program that imports one pays for one.
 | Package | What it answers |
 |:--|:--|
 | `moongraph` | `Graph`, `StableGraph`, `Csr`, `Matrix`, `Keyed`, the traits, the result records |
-| `moongraph/traverse` | breadth-first and depth-first walks, their trees, layers and events |
-| `moongraph/path` | Dijkstra, Bellman-Ford, Johnson, Floyd-Warshall, A\*, k shortest, widest, simple routes, contraction hierarchies |
+| `moongraph/traverse` | breadth-first, depth-first, and iterative deepening (`iddfs`) walks, their trees, layers and events |
+| `moongraph/path` | Dijkstra, Bellman-Ford, Johnson, Floyd-Warshall, A\*, IDA\*, UCS, 0-1 BFS, bidirectional BFS, k shortest, widest, simple routes, contraction hierarchies |
 | `moongraph/grid` | board pathfinding: breadth first, Dijkstra, A\*, jump-point search, any-angle Theta\*, and D\* Lite for a board that changes |
-| `moongraph/component` | components, strong components in topological order, condensation, biconnected pieces, bridges, cuts |
+| `moongraph/component` | components, strong components in topological order, condensation, vertex/edge biconnected pieces, block-cut tree, bridges, cuts |
 | `moongraph/dsu` | the disjoint-set forest: union, find, and the pieces a graph falls into |
 | `moongraph/sat` | two-variable clauses, and the assignment when one exists |
-| `moongraph/dag` | topological orders, generations, closures, longest path, dominance |
-| `moongraph/cycle` | cycles and cycle bases, the girth of a directed or an undirected graph, Euler walks, the postman's route |
-| `moongraph/tree` | spanning trees, branchings, Steiner tree, centres, Prüfer codes, common ancestors |
-| `moongraph/flow` | maximum flow, minimum cut, cost flow, connectivity, disjoint routes |
-| `moongraph/matching` | matchings, assignments, covers, the blossom walk |
+| `moongraph/dag` | topological orders (Kahn and DFS), generations, DAG DP, closures, longest path, Lengauer-Tarjan dominator tree, minimum path cover |
+| `moongraph/cycle` | cycles and cycle bases, girth, Euler walks (Hierholzer and Fleury), Hamiltonian path/cycle, the postman's route |
+| `moongraph/tree` | spanning trees (and second-best/bottleneck MST), branchings, Steiner tree, diameter, centres, Prüfer codes, offline LCA, HLD, tree diff, virtual tree, centroid/edge decomposition, DSU on tree, Euler tour, AHU isomorphism |
+| `moongraph/flow` | maximum flow (Dinitz, Push-Relabel, Edmonds-Karp, Ford-Fulkerson, ISAP, HLPP, Boykov-Kolmogorov), minimum cut, lower/upper bounded flow, max-weight closure, cost flow, connectivity |
+| `moongraph/matching` | matchings (Hopcroft-Karp, Kuhn-Munkres, Blossom), assignments, covers, bipartite independent set, Gale-Shapley stable marriage |
 | `moongraph/color` | greedy and saturation colourings, edge colouring, chromatic number |
 | `moongraph/clique` | maximal cliques, independent sets, chordality |
 | `moongraph/centrality` | degree, closeness, betweenness, eigenvector, PageRank, hubs and authorities |

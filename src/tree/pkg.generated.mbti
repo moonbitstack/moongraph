@@ -11,13 +11,25 @@ pub fn[G] branching_weight(G, @moongraph.Spanning, weight? : (Int32) -> Double) 
 
 pub fn[G : @moongraph.Topology] broadcast_center(G) -> (Int32, Int32) raise @moongraph.Refused
 
+pub fn[G : @moongraph.Topology] centroid_decompose(G) -> CentroidTree
+
+pub fn[G : @moongraph.Topology] dsu_on_tree(G, Int32, (Int32) -> Unit, (Int32) -> Unit, (Int32) -> Unit) -> Unit raise @moongraph.Refused
+
+pub fn[G : @moongraph.Topology] edge_divide(G, (Int32, Int32, Int32, Array[Int32]) -> Unit) -> Unit
+
+pub fn[G : @moongraph.Topology] euler_tour(G, Int32) -> (Array[Int32], Array[Int32], Array[Int32]) raise @moongraph.Refused
+
 pub fn from_nested(Nested) -> (@moongraph.Graph[Int32, Unit], Int32)
 
 pub fn from_prufer(Array[Int32]) -> @moongraph.Graph[Int32, Unit]
 
+pub fn[G : @moongraph.Topology] lca_offline(G, Int32, Array[(Int32, Int32)]) -> Array[Int32] raise @moongraph.Refused
+
 pub fn[G : @moongraph.Topology] maximum_branching(G, weight? : (Int32) -> Double, root? : Int32) -> @moongraph.Spanning raise @moongraph.Refused
 
 pub fn[G : @moongraph.Topology] maximum_spanning(G, weight? : (Int32) -> Double) -> @moongraph.Spanning raise @moongraph.Refused
+
+pub fn[G : @moongraph.Topology] minimum_bottleneck_spanning(G, weight? : (Int32) -> Double) -> @moongraph.Spanning raise @moongraph.Refused
 
 pub fn[G : @moongraph.Topology] minimum_branching(G, weight? : (Int32) -> Double, root? : Int32) -> @moongraph.Spanning raise @moongraph.Refused
 
@@ -26,6 +38,8 @@ pub fn[G : @moongraph.Topology] minimum_spanning(G, weight? : (Int32) -> Double,
 pub fn[G : @moongraph.Topology] prufer_sequence(G) -> Array[Int32] raise @moongraph.Refused
 
 pub fn[G : @moongraph.Topology] random_spanning(G, rng~ : &@contract.Rng) -> @moongraph.Spanning
+
+pub fn[G : @moongraph.Topology] second_minimum_spanning(G, weight? : (Int32) -> Double) -> @moongraph.Spanning raise @moongraph.Refused
 
 pub fn[G : @moongraph.Topology] spanning_count(G) -> Double
 
@@ -43,9 +57,37 @@ pub fn[G : @moongraph.Topology] tree_centroid(G) -> Array[Int32] raise @moongrap
 
 pub fn[G : @moongraph.Topology] tree_depth(G, Int32) -> Array[Int32] raise @moongraph.Refused
 
+pub fn[G : @moongraph.Topology] tree_diameter(G, weight? : (Int32) -> Double) -> (Int32, Int32, Double) raise @moongraph.Refused
+
+pub fn[G1 : @moongraph.Topology, G2 : @moongraph.Topology] tree_isomorphic(G1, Int32, G2, Int32) -> Bool raise @moongraph.Refused
+
+pub fn[G : @moongraph.Topology] virtual_tree(G, Int32, Array[Int32]) -> (Array[Int32], Array[(Int32, Int32, Int32)]) raise @moongraph.Refused
+
 // Errors
 
 // Types and methods
+pub(all) struct CentroidTree {
+  root : Int32
+  parent : Array[Int32]
+  children : Array[Array[Int32]]
+  depth : Array[Int32]
+}
+
+pub struct Hld {
+  root : Int32
+  parent : Array[Int32]
+  depth : Array[Int32]
+  size : Array[Int32]
+  heavy : Array[Int32]
+  head : Array[Int32]
+  pos : Array[Int32]
+  order : Array[Int32]
+}
+pub fn Hld::lca(Self, Int32, Int32) -> Int32
+pub fn[G : @moongraph.Topology] Hld::new(G, Int32) -> Self raise @moongraph.Refused
+pub fn Hld::path_segments(Self, Int32, Int32) -> Array[(Int32, Int32)]
+pub fn Hld::subtree_range(Self, Int32) -> (Int32, Int32)
+
 pub struct Lca {
   depth : Array[Int32]
   up : Array[Array[Int32]]
@@ -66,6 +108,16 @@ pub(all) enum SpanningMethod {
   Prim
   Boruvka
 }
+
+pub struct TreeDiff {
+  hld : Hld
+  node_diff : Array[Double]
+  edge_diff : Array[Double]
+}
+pub fn TreeDiff::add_path_edges(Self, Int32, Int32, Double) -> Unit
+pub fn TreeDiff::add_path_nodes(Self, Int32, Int32, Double) -> Unit
+pub fn[G : @moongraph.Topology] TreeDiff::new(G, Int32) -> Self raise @moongraph.Refused
+pub fn TreeDiff::resolve(Self) -> (Array[Double], Array[Double])
 
 // Type aliases
 

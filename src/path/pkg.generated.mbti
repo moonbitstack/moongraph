@@ -14,7 +14,11 @@ pub fn[G : @moongraph.Topology] astar(G, Int32, Int32, weight? : (Int32) -> Doub
 
 pub fn[G : @moongraph.Topology] bellman_ford(G, Int32, weight? : (Int32) -> Double) -> @moongraph.Paths raise @moongraph.Refused
 
+pub fn[G : @moongraph.Topology] bfs_01(G, Int32, weight? : (Int32) -> Double) -> @moongraph.Paths raise @moongraph.Refused
+
 pub fn[G : @moongraph.Topology] bfs_all(G) -> @moongraph.AllPairs
+
+pub fn[G : @moongraph.Topology + @moongraph.Inbound] bfs_bidirectional(G, Int32, Int32) -> @moongraph.Paths raise @moongraph.Refused
 
 pub fn[G : @moongraph.Topology] contraction_hierarchy(G, weight? : (Int32) -> Double) -> ContractionHierarchy raise @moongraph.Refused
 
@@ -30,6 +34,8 @@ pub fn[G : @moongraph.Topology] floyd_warshall(G, weight? : (Int32) -> Double) -
 
 pub fn[G : @moongraph.Topology] has_path(G, Int32, Int32) -> Bool
 
+pub fn[G : @moongraph.Topology] ida_star(G, Int32, Int32, weight? : (Int32) -> Double, estimate~ : (Int32) -> Double) -> Array[Int32]? raise @moongraph.Refused
+
 pub fn[G : @moongraph.Topology] is_simple_path(G, Array[Int32]) -> Bool
 
 pub fn[G : @moongraph.Topology] johnson(G, weight? : (Int32) -> Double) -> @moongraph.AllPairs raise @moongraph.Refused
@@ -41,6 +47,8 @@ pub fn[G : @moongraph.Topology] path_weight(G, Array[Int32], weight? : (Int32) -
 pub fn[G : @moongraph.Topology] shortest(G, Int32, Int32, weight? : (Int32) -> Double) -> Array[Int32]? raise @moongraph.Refused
 
 pub fn[G : @moongraph.Topology] spfa(G, Int32, weight? : (Int32) -> Double) -> @moongraph.Paths raise @moongraph.Refused
+
+pub fn[G : @moongraph.Topology] ucs(G, Int32, Int32, weight? : (Int32) -> Double) -> @moongraph.Paths raise @moongraph.Refused
 
 pub fn[G : @moongraph.Topology] voronoi(G, Array[Int32], weight? : (Int32) -> Double) -> Array[Int32] raise @moongraph.Refused
 

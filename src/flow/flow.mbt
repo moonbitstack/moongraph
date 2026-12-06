@@ -16,6 +16,12 @@ pub(all) enum FlowMethod {
   /// adoption walk of Boykov and Kolmogorov. It is the method to reach for on a sparse,
   /// low-degree graph where many routes are short, which is what a board or an image is.
   BoykovKolmogorov
+  /// Depth-first augmenting paths (Ford-Fulkerson).
+  FordFulkerson
+  /// Improved Shortest Augmenting Path (ISAP) with current-arc and gap heuristic.
+  Isap
+  /// Highest-Label Preflow-Push (HLPP) with gap heuristic.
+  Hlpp
 }
 
 ///|
@@ -968,6 +974,9 @@ pub fn Network::solve(
     PushRelabel => self.push_relabel(source, sink)
     EdmondsKarp => self.edmonds_karp(source, sink)
     BoykovKolmogorov => self.boykov_kolmogorov(source, sink)
+    FordFulkerson => self.ford_fulkerson(source, sink)
+    Isap => self.isap(source, sink)
+    Hlpp => self.hlpp(source, sink)
     ShortestAugmenting => {
       // One route at a time along the cheapest residual route, until none is left.
       let mut rounds = 0

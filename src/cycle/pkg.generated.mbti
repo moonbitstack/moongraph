@@ -16,6 +16,8 @@ pub fn[G : @moongraph.Topology] eulerian_circuit(G) -> Array[Int32] raise @moong
 
 pub fn[G : @moongraph.Topology + @moongraph.Inbound] eulerian_path(G) -> Array[Int32]?
 
+pub fn[G : @moongraph.Topology + @moongraph.Inbound] eulerian_path_fleury(G) -> Array[Int32]?
+
 pub fn[G : @moongraph.Topology] eulerize(G, weight? : (Int32) -> Double) -> Array[(Int32, Int32)] raise @moongraph.Refused
 
 pub fn[G : @moongraph.Topology + @moongraph.Inbound] feedback_arc_set(G) -> Array[Int32]
@@ -23,6 +25,10 @@ pub fn[G : @moongraph.Topology + @moongraph.Inbound] feedback_arc_set(G) -> Arra
 pub fn[G : @moongraph.Topology] find_cycle(G) -> Array[Int32]?
 
 pub fn[G : @moongraph.Topology] girth(G) -> Int32?
+
+pub fn[G : @moongraph.Topology] hamiltonian_cycle(G) -> Array[Int32]?
+
+pub fn[G : @moongraph.Topology] hamiltonian_path(G) -> Array[Int32]?
 
 pub fn[G : @moongraph.Topology + @moongraph.Inbound] has_eulerian_path(G) -> Bool
 

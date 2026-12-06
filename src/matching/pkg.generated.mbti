@@ -12,6 +12,10 @@ pub fn[G : @moongraph.Topology] bipartition(G) -> Array[Int32]?
 
 pub fn[G : @moongraph.Topology] edge_cover(G) -> @moongraph.Cover
 
+pub fn[G : @moongraph.Topology] hopcroft_karp(G) -> @moongraph.Matching raise @moongraph.Refused
+
+pub fn[G : @moongraph.Topology] independent_set_bipartite(G) -> Array[Int32] raise @moongraph.Refused
+
 pub fn[G : @moongraph.Topology] is_edge_cover(G, @moongraph.Cover) -> Bool
 
 pub fn[G : @moongraph.Topology] is_matching(G, Array[(Int32, Int32)]) -> Bool
@@ -20,13 +24,19 @@ pub fn[G : @moongraph.Topology] is_maximal_matching(G, Array[(Int32, Int32)]) ->
 
 pub fn[G : @moongraph.Topology] is_perfect_matching(G, Array[(Int32, Int32)]) -> Bool
 
+pub fn[G : @moongraph.Topology] kuhn_munkres(G, weight? : (Int32) -> Double) -> @moongraph.Matching raise @moongraph.Refused
+
 pub fn[G : @moongraph.Topology] matching_bipartite(G, weight? : (Int32) -> Double) -> @moongraph.Matching raise @moongraph.Refused
+
+pub fn[G : @moongraph.Topology] matching_bipartite_max_weight(G, weight? : (Int32) -> Double) -> @moongraph.Matching raise @moongraph.Refused
 
 pub fn[G : @moongraph.Topology] matching_maximal(G) -> @moongraph.Matching
 
 pub fn[G : @moongraph.Topology] matching_maximum(G, weight? : (Int32) -> Double) -> @moongraph.Matching
 
 pub fn[G : @moongraph.Topology] matching_min_weight(G, weight~ : (Int32) -> Double) -> @moongraph.Matching raise @moongraph.Refused
+
+pub fn stable_marriage(Array[Array[Int32]], Array[Array[Int32]]) -> Array[Int32] raise @moongraph.Refused
 
 pub fn[G : @moongraph.Topology] vertex_cover_bipartite(G) -> Array[Int32]
 

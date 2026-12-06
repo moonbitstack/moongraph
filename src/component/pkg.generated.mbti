@@ -14,6 +14,8 @@ pub fn[G : @moongraph.Topology] biconnected_component_nodes(G) -> Array[Array[In
 
 pub fn[G : @moongraph.Topology] biconnected_components(G) -> Array[Array[Int32]]
 
+pub fn[G : @moongraph.Topology] block_cut_tree(G) -> BlockCutTree
+
 pub fn[G : @moongraph.Topology] bridges(G) -> Array[Int32]
 
 pub fn[G : @moongraph.Topology] chain_decomposition(G) -> Array[Array[Int32]]
@@ -25,6 +27,8 @@ pub fn[G : @moongraph.Topology + @moongraph.Inbound] component_of(G, Int32) -> A
 pub fn[G : @moongraph.Topology + @moongraph.Inbound] components(G) -> @moongraph.Components
 
 pub fn[G : @moongraph.Topology] condensation(G) -> @moongraph.Condensation
+
+pub fn[G : @moongraph.Topology] edge_biconnected_components(G) -> Array[Array[Int32]]
 
 pub fn[G : @moongraph.Topology] edge_boundary(G, Array[Int32]) -> Array[Int32]
 
@@ -57,6 +61,12 @@ pub fn[G : @moongraph.Topology + @moongraph.Inbound] weak_components(G) -> @moon
 // Errors
 
 // Types and methods
+pub(all) struct BlockCutTree {
+  tree : @moongraph.Graph[Int32, Unit]
+  blocks : Array[Array[Int32]]
+  articulations : Array[Int32]
+  block_of_node : Array[Int32]
+}
 
 // Type aliases
 
