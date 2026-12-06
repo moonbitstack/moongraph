@@ -141,6 +141,22 @@ net.change_edge(1, 3.0, 1.0)
 assert_eq(net.flow(0, 2), 1.0)
 ```
 
+## Incremental grid search, GraphSON v3, and 0.3.x additions
+
+`grid` adds `astar_bi`, `wavefront`, `ara_star`, `lrta_star`, `rtaa_star`, `lpa_star`, and
+`ad_star`; `io` adds `graphson` and `parse_graphson` (GraphSON v3); `tree`, `dag`, `flow`,
+`matching`, and `component` include HLD, virtual trees, dominator trees, Hopcroft-Karp,
+Kuhn-Munkres, ISAP, HLPP, and block-cut trees.
+
+```moonbit
+let b = @grid.Grid::new(5, 5)
+assert_true(b.astar_bi(0, 24) is Some(_))
+assert_true(b.ara_star(0, 24, epsilon=1.5) is Some(_))
+let lpa = b.lpa_star(0, 24)
+lpa.replan([b.node(2, 2)]) |> ignore
+assert_true(lpa.path() is Some(_))
+```
+
 ## Things that trip people up
 
 - `remove_node` renumbers the nodes above the hole. Use `StableGraph` if you hold numbers across

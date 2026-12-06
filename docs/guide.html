@@ -465,6 +465,37 @@ assert_eq(net.min_cut(0), [<span class="k">true</span>, <span class="k">false</s
       a shipment is worth sending.
     </p>
 
+    <p>
+      For boards that change over time or need anytime bounds, <code>grid</code> also provides
+      bidirectional A* (<code>astar_bi</code>), <code>wavefront</code>, anytime repairing A*
+      (<code>ara_star</code>), real-time LRTA*/RTAA*, and incremental <code>lpa_star</code> /
+      <code>ad_star</code>.
+    </p>
+    <pre data-lang="moonbit"><code data-snippet="guide/grid-ext"><span class="k">let</span> board = @grid.Grid::new(6, 6)
+board.block(2, 2)
+<span class="k">let</span> bi = board.astar_bi(0, 35).unwrap()
+<span class="k">let</span> ara = board.ara_star(0, 35, epsilon=1.5).unwrap()
+<span class="k">let</span> lpa = board.lpa_star(0, 35)
+assert_eq(bi[0], 0)
+assert_eq(ara[ara.length() - 1], 35)
+assert_eq(lpa.path().unwrap()[0], 0)
+lpa.replan([board.node(3, 3)]) |&gt; ignore
+assert_true(lpa.path() <span class="k">is</span> Some(_))</code></pre>
+    <p>
+      For typed JSON interchange, <code>@io.graphson</code> and <code>@io.parse_graphson</code>
+      serialise and read GraphSON v3 graphs alongside GraphML, GEXF, GML, DOT, and graph6.
+    </p>
+    <pre data-lang="moonbit"><code data-snippet="guide/graphson"><span class="k">let</span> g : @moongraph.Graph[String, String] = @moongraph.Graph::new(
+  directed=<span class="k">true</span>,
+)
+<span class="k">let</span> a = g.add_node("s")
+<span class="k">let</span> b = g.add_node("t")
+g.add_edge(a, b, "go") |&gt; ignore
+<span class="k">let</span> json_text = @io.graphson(g)
+<span class="k">let</span> parsed = @io.parse_graphson(json_text)
+assert_eq(parsed.node_count(), 2)
+assert_eq(parsed.edge_count(), 1)</code></pre>
+
     <h2 id="next">11 · Where to go next</h2>
     <p>
       The <a href="demo.html">demo</a> runs the library in the browser: pick a graph, pick an

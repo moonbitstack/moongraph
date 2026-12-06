@@ -586,6 +586,11 @@ pub fn run_grid(
     "astar" => board.a_star(start, goal)
     "jps" => board.jps(start, goal)
     "theta" => board.theta_star(start, goal)
+    "astar_bi" => board.astar_bi(start, goal)
+    "wavefront" => board.wavefront(start, goal)
+    "ara_star" => board.ara_star(start, goal)
+    "lpa_star" => board.lpa_star(start, goal).path()
+    "ad_star" => board.ad_star(start, goal).path()
     _ => None
   }
   let mut cost = -1.0

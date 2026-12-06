@@ -31,8 +31,13 @@ if (svg) {
     bfs: "bfs",
     dijkstra: "dijkstra",
     astar: "a*",
+    astar_bi: "bi-a*",
     jps: "jps",
     theta: "theta*",
+    wavefront: "wavefront",
+    ara_star: "ara*",
+    lpa_star: "lpa*",
+    ad_star: "ad*",
   };
 
   for (const [id, label] of Object.entries(labels)) {

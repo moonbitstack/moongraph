@@ -351,3 +351,35 @@ test "guide/kept-flow" {
   assert_eq(net.min_cut(0), [true, false, false, false])
   // docs:end
 }
+
+///|
+test "guide/grid-ext" {
+  // docs:begin grid-ext
+  let board = @grid.Grid::new(6, 6)
+  board.block(2, 2)
+  let bi = board.astar_bi(0, 35).unwrap()
+  let ara = board.ara_star(0, 35, epsilon=1.5).unwrap()
+  let lpa = board.lpa_star(0, 35)
+  assert_eq(bi[0], 0)
+  assert_eq(ara[ara.length() - 1], 35)
+  assert_eq(lpa.path().unwrap()[0], 0)
+  lpa.replan([board.node(3, 3)]) |> ignore
+  assert_true(lpa.path() is Some(_))
+  // docs:end
+}
+
+///|
+test "guide/graphson" {
+  // docs:begin graphson
+  let g : @moongraph.Graph[String, String] = @moongraph.Graph::new(
+    directed=true,
+  )
+  let a = g.add_node("s")
+  let b = g.add_node("t")
+  g.add_edge(a, b, "go") |> ignore
+  let json_text = @io.graphson(g)
+  let parsed = @io.parse_graphson(json_text)
+  assert_eq(parsed.node_count(), 2)
+  assert_eq(parsed.edge_count(), 1)
+  // docs:end
+}
