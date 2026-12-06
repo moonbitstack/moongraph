@@ -1351,3 +1351,8 @@ pre, code, kbd, samp, .echo, .sig, .doc-text, .prose, .prose p, .prose li, .pros
   .menu, .toast { transition: none; transform: none; }
   .menu { transform: none; }
 }
+
+/* visual refinement */
+html { scrollbar-gutter: stable; }
+header.top { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.fact, .console, .card { box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 10px 30px -18px rgba(0,0,0,0.45); }
