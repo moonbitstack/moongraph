@@ -254,7 +254,7 @@ PAGE = """<!doctype html>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="index.html">
-      <img src="assets/logo.svg" alt="" width="22" height="22" style="flex:none"><script>if(Math.random()<0.5){var b=document.currentScript.previousElementSibling;if(b){b.outerHTML='<svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 23 L23 23 L16 8 Z" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.75"/><circle cx="16" cy="8" r="3.1" fill="currentColor"/><circle cx="9" cy="23" r="3.1" fill="currentColor" opacity="0.55"/><circle cx="23" cy="23" r="3.1" fill="currentColor" opacity="0.55"/></svg>';}}</script>
+      <img src="assets/logo.svg" alt="" width="22" height="22" style="flex:none"><script>if(Math.random()<0.5){{var b=document.currentScript.previousElementSibling;if(b){{b.outerHTML='<svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 23 L23 23 L16 8 Z" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.75"/><circle cx="16" cy="8" r="3.1" fill="currentColor"/><circle cx="9" cy="23" r="3.1" fill="currentColor" opacity="0.55"/><circle cx="23" cy="23" r="3.1" fill="currentColor" opacity="0.55"/></svg>';}}}}</script>
       <span class="brand-text">
         <span class="brand-line">moongraph</span>
         <span class="brand-sub">Graph Algorithm Library</span>
