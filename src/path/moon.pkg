@@ -4,6 +4,7 @@ import {
   "moonbitlang/core/double",
   "moonbitstack/moongraph",
   "moonbitstack/moongraph/internal",
+  "moonbitstack/moonnum/alg",
   "moonbitstack/moonstl",
 }
 

@@ -91,6 +91,7 @@ source = "src"
 
 import {
   "moonbitstack/mooncrypt@0.5.2",
+  "moonbitstack/moonnum@0.4.1",
   "moonbitstack/moonrand@0.2.2",
   "moonbitstack/moonstl@0.3.0",
   "moonbitstack/moonxml@0.2.2",

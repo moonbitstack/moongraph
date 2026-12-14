@@ -3,6 +3,7 @@ package "moonbitstack/moongraph/path"
 
 import {
   "moonbitstack/moongraph",
+  "moonbitstack/moonnum/alg",
 }
 
 // Values
@@ -19,6 +20,8 @@ pub fn[G : @moongraph.Topology] bfs_01(G, Int32, weight? : (Int32) -> Double) ->
 pub fn[G : @moongraph.Topology] bfs_all(G) -> @moongraph.AllPairs
 
 pub fn[G : @moongraph.Topology + @moongraph.Inbound] bfs_bidirectional(G, Int32, Int32) -> @moongraph.Paths raise @moongraph.Refused
+
+pub fn[G : @moongraph.Topology, S : @alg.Semiring] closure(G, (Int32) -> S) -> Array[Array[S]]
 
 pub fn[G : @moongraph.Topology] contraction_hierarchy(G, weight? : (Int32) -> Double) -> ContractionHierarchy raise @moongraph.Refused
 
@@ -45,6 +48,8 @@ pub fn[G : @moongraph.Topology] k_shortest(G, Int32, Int32, Int32, weight? : (In
 pub fn[G : @moongraph.Topology] path_weight(G, Array[Int32], weight? : (Int32) -> Double) -> Double raise @moongraph.Refused
 
 pub fn[G : @moongraph.Topology] shortest(G, Int32, Int32, weight? : (Int32) -> Double) -> Array[Int32]? raise @moongraph.Refused
+
+pub fn[G : @moongraph.Topology, S : @alg.Semiring + Eq] single_source_semiring(G, Int32, (Int32) -> S) -> Array[S]
 
 pub fn[G : @moongraph.Topology] spfa(G, Int32, weight? : (Int32) -> Double) -> @moongraph.Paths raise @moongraph.Refused
 
