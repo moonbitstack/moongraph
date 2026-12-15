@@ -1,6 +1,6 @@
 name = "moonbitstack/moongraph"
 
-version = "0.3.1"
+version = "0.3.2"
 
 readme = "README.md"
 
@@ -90,10 +90,10 @@ description = "Graphs and graph algorithms for MoonBit: four storage types that 
 source = "src"
 
 import {
-  "moonbitstack/mooncrypt@0.5.2",
-  "moonbitstack/moonnum@0.4.1",
-  "moonbitstack/moonrand@0.2.2",
-  "moonbitstack/moonstl@0.3.0",
+  "moonbitstack/mooncrypt@0.5.3",
+  "moonbitstack/moonnum@0.4.2",
+  "moonbitstack/moonrand@0.2.3",
+  "moonbitstack/moonstl@0.3.1",
   "moonbitstack/moonxml@0.2.2",
-  "moonbitstack/moonbase@0.5.2",
+  "moonbitstack/moonbase@0.5.3",
 }
