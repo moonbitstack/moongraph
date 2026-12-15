@@ -157,6 +157,54 @@ lpa.replan([b.node(2, 2)]) |> ignore
 assert_true(lpa.path() is Some(_))
 ```
 
+## Semiring path algebra
+
+`@path.closure(g, weight)` computes all-pairs algebraic path closure and
+`@path.single_source_semiring(g, source, weight)` computes single-source
+distances over any `@alg.Semiring` (`"moonbitstack/moonnum/alg"`).
+
+```moonbit
+#derive(Eq, Debug)
+priv enum Reach {
+  No
+  Yes
+}
+
+impl @alg.Semiring for Reach with fn zero() {
+  No
+}
+
+impl @alg.Semiring for Reach with fn one() {
+  Yes
+}
+
+impl @alg.Semiring for Reach with fn sr_add(self, other) {
+  match (self, other) {
+    (Yes, _) | (_, Yes) => Yes
+    _ => No
+  }
+}
+
+impl @alg.Semiring for Reach with fn sr_mul(self, other) {
+  match (self, other) {
+    (Yes, Yes) => Yes
+    _ => No
+  }
+}
+```
+
+```moonbit
+let rg : @moongraph.Graph[Unit, Unit] = @moongraph.Graph::from_edges(
+  [(0, 1), (1, 2)],
+  node=(),
+  edge=(),
+  directed=true,
+)
+let rw = fn(_e : Int32) -> Reach { Yes }
+assert_eq(@path.closure(rg, rw)[0][2], Yes)
+assert_eq(@path.single_source_semiring(rg, 0, rw)[2], Yes)
+```
+
 ## Things that trip people up
 
 - `remove_node` renumbers the nodes above the hole. Use `StableGraph` if you hold numbers across

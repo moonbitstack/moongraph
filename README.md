@@ -206,6 +206,61 @@ there. Both open with the node count, which takes one byte up to 62 nodes, four 
 eight above that, and both fill the last byte so a reader stops at the end of the edges instead of
 inventing one.
 
+## Semiring path algebra
+
+`path.closure` and `path.single_source_semiring` parameterise all-pairs and
+single-source path problems over any `@alg.Semiring` (such as min-plus
+shortest paths, widest-capacity bottlenecks, or boolean reachability):
+
+```moonbit
+#derive(Eq, Debug)
+priv enum MinPlus {
+  Inf
+  Fin(Int32)
+}
+
+impl @alg.Semiring for MinPlus with fn zero() {
+  Inf
+}
+
+impl @alg.Semiring for MinPlus with fn one() {
+  Fin(0)
+}
+
+impl @alg.Semiring for MinPlus with fn sr_add(self, other) {
+  match (self, other) {
+    (Inf, x) | (x, Inf) => x
+    (Fin(a), Fin(b)) => Fin(if a < b { a } else { b })
+  }
+}
+
+impl @alg.Semiring for MinPlus with fn sr_mul(self, other) {
+  match (self, other) {
+    (Inf, _) | (_, Inf) => Inf
+    (Fin(a), Fin(b)) => Fin(a + b)
+  }
+}
+```
+
+```moonbit
+let sg : @moongraph.Graph[Unit, Unit] = @moongraph.Graph::new(directed=true)
+for _i = 0; _i < 3; _i = _i + 1 {
+  let _ = sg.add_node(())
+}
+let se0 = sg.add_edge(0, 1, ())
+let se1 = sg.add_edge(1, 2, ())
+let sw = fn(e : Int32) -> MinPlus {
+  if e == se0 { Fin(2) } else if e == se1 { Fin(3) } else { Inf }
+}
+let mat = @path.closure(sg, sw)
+let ss = @path.single_source_semiring(sg, 0, sw)
+assert_eq(mat[0][2], Fin(5))
+assert_eq(ss[2], Fin(5))
+```
+
+See [`src/examples/semiring`](src/examples/semiring/main.mbt) for a runnable
+example.
+
 ## Consistency
 
 The answers here are checked against independent implementations rather than against
