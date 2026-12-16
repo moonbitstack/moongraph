@@ -20,17 +20,19 @@ pub fn[G : @moongraph.Topology] graphson(graph : G) -> String {
       "inV": Json::number(v.to_double()),
     })
   })
-  Json::object({
-    "mode": Json::string(
-      if graph.directed() {
-        "directed"
-      } else {
-        "undirected"
-      },
-    ),
-    "vertices": Json::array(nodes),
-    "edges": Json::array(edges),
-  }).stringify()
+  @json.dumps(
+    Json::object({
+      "mode": Json::string(
+        if graph.directed() {
+          "directed"
+        } else {
+          "undirected"
+        },
+      ),
+      "vertices": Json::array(nodes),
+      "edges": Json::array(edges),
+    }),
+  )
 }
 
 ///|
@@ -38,13 +40,13 @@ pub fn[G : @moongraph.Topology] graphson(graph : G) -> String {
 pub fn parse_graphson(
   input : StringView,
 ) -> @moongraph.Graph[Unit, Unit] raise @moongraph.Refused {
-  let doc = @json.parse(input) catch {
+  let doc = @json.loads(input, flavor=@moonjson.strict) catch {
     err =>
       raise @moongraph.Refused::Malformed(
         at=0,
         line=1,
         column=1,
-        got=err.to_string(),
+        got=err.message(),
         want="valid GraphSON JSON",
       )
   }

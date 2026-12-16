@@ -457,6 +457,7 @@ pub fn[N, E] Graph::edges(self : Graph[N, E]) -> Iter[Int32] {
 ///|
 /// The payload of a node. Reading a number outside the graph aborts, which is the
 /// only place in this package that does: a payload has no neutral value to give.
+#alias("_[_]")
 pub fn[N, E] Graph::node_data(self : Graph[N, E], node : Int32) -> N {
   self.nodes[node]
 }
@@ -469,6 +470,7 @@ pub fn[N, E] Graph::edge_data(self : Graph[N, E], edge : Int32) -> E {
 
 ///|
 /// Replaces a node's payload.
+#alias("_[_]=_")
 pub fn[N, E] Graph::set_node_data(
   self : Graph[N, E],
   node : Int32,

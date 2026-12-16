@@ -331,6 +331,10 @@ moon add moonbitstack/moongraph
 All four backends — `wasm`, `wasm-gc`, `js` and `native` — with no native code of its own, so
 nothing about the library is platform-specific.
 
+## Conformance
+
+All passes: formal graph invariants (`moon prove src/laws`), NetworkX/rustworkx differential reference comparison (`scripts/compare_references.py`), and 4-target `--deny-warn` test suite (`moon test --target all`).
+
 ## Licence
 
 Apache-2.0.

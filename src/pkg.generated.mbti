@@ -132,12 +132,14 @@ pub fn[N, E] Graph::incident(Self[N, E], Int32) -> ArrayView[Int32]
 pub fn[N, E] Graph::neighbors(Self[N, E], Int32) -> ArrayView[Int32]
 pub fn[N, E] Graph::new(directed? : Bool) -> Self[N, E]
 pub fn[N, E] Graph::node_count(Self[N, E]) -> Int32
+#alias("_[_]")
 pub fn[N, E] Graph::node_data(Self[N, E], Int32) -> N
 pub fn[N, E] Graph::nodes(Self[N, E]) -> Iter[Int32]
 pub fn[N, E] Graph::relabel(Self[N, E], Array[Int32]) -> Self[N, E] raise Refused
 pub fn[N, E] Graph::remove_edge(Self[N, E], Int32) -> Unit
 pub fn[N, E] Graph::remove_node(Self[N, E], Int32) -> Unit
 pub fn[N, E] Graph::set_edge_data(Self[N, E], Int32, E) -> Unit
+#alias("_[_]=_")
 pub fn[N, E] Graph::set_node_data(Self[N, E], Int32, N) -> Unit
 pub fn[N, E] Graph::to_directed(Self[N, E]) -> Self[N, E]
 pub fn[N, E] Graph::to_undirected(Self[N, E]) -> Self[N, E]
