@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate src/internal/vectors_sat.mbt from a reference SAT solver.
+"""Generate src/internal/satvec.mbt from a reference SAT solver.
 
 The library answers two-variable clauses by reading an implication graph; the reference here
 is a general CDCL solver, which knows nothing about the two-variable case and decides the same
@@ -22,7 +22,7 @@ from pathlib import Path
 from pysat.solvers import Solver
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "src" / "internal" / "vectors_sat.mbt"
+OUT = ROOT / "src" / "internal" / "satvec.mbt"
 
 # The pinned reference. `m22` is MiniSat 2.2, the solver the reference package ships first.
 REFERENCE = "m22"

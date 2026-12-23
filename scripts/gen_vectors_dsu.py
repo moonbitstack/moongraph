@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate src/internal/vectors_dsu.mbt from a reference union-find.
+"""Generate src/internal/dsuvec.mbt from a reference union-find.
 
 A merge sequence has no library that answers for it, so the reference is written here: one
 label per element, relabelled across the whole piece on a merge. That reading is obvious
@@ -19,7 +19,7 @@ from pathlib import Path
 import networkx as nx
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "src" / "internal" / "vectors_dsu.mbt"
+OUT = ROOT / "src" / "internal" / "dsuvec.mbt"
 
 
 class Reference:

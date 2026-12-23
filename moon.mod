@@ -1,6 +1,6 @@
 name = "moonbitstack/moongraph"
 
-version = "0.3.6"
+version = "0.4.0"
 
 readme = "README.md"
 
@@ -82,7 +82,9 @@ keywords = [
   "transitivity",
   "assortativity",
   "small-world",
-  "moonbit",
+  "petgraph",
+  "networkx",
+  "igraph",
 ]
 
 description = "Graphs and graph algorithms for MoonBit: four storage types that share one interface, and the algorithm families that run on all of them."
@@ -90,11 +92,11 @@ description = "Graphs and graph algorithms for MoonBit: four storage types that 
 source = "src"
 
 import {
-  "moonbitstack/mooncrypt@0.5.5",
-  "moonbitstack/moonjson@0.5.5",
-  "moonbitstack/moonnum@0.4.3",
-  "moonbitstack/moonrand@0.2.3",
-  "moonbitstack/moonstl@0.6.1",
-  "moonbitstack/moonxml@0.2.2",
-  "moonbitstack/moonbase@0.6.0",
+  "moonbitstack/mooncrypt@0.7.0",
+  "moonbitstack/moonjson@0.6.0",
+  "moonbitstack/moonnum@0.5.0",
+  "moonbitstack/moonrand@0.3.0",
+  "moonbitstack/moonstl@0.7.0",
+  "moonbitstack/moonxml@0.3.0",
+  "moonbitstack/moonbase@0.7.0",
 }
