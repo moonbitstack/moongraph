@@ -12,7 +12,7 @@ fn holds(clause : (Int32, Bool, Int32, Bool), values : Array[Bool]) -> Bool {
 
 ///|
 test "every instance is decided as the reference decides it" {
-  for case in @internal.sat_cases() {
+  for case in @tests.sat_cases() {
     let instance = TwoSat::new(case.variables)
     for clause in case.clauses {
       let (i, f, j, g) = clause
@@ -66,7 +66,7 @@ test "every instance is decided as the reference decides it" {
 
 ///|
 test "the answer is the same one twice" {
-  for case in @internal.sat_cases() {
+  for case in @tests.sat_cases() {
     let instance = TwoSat::new(case.variables)
     for clause in case.clauses {
       let (i, f, j, g) = clause

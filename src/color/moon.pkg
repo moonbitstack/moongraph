@@ -6,5 +6,5 @@ import {
 }
 
 import {
-  "moonbitstack/moongraph/internal",
+  "moonbitstack/moongraph/tests",
 } for "wbtest"

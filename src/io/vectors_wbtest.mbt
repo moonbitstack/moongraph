@@ -29,7 +29,7 @@ fn parsed_size(
 
 ///|
 test "the read formats parse to the graph the reference records" {
-  for case in @internal.io_cases() {
+  for case in @tests.io_cases() {
     let (nodes, edges) = parsed_size(case.format, case.directed, case.text)
     if nodes != case.nodes || edges != case.edges {
       fail(case.format + ": parsed size differs")
@@ -41,11 +41,11 @@ test "the read formats parse to the graph the reference records" {
 test "the bytes a writer produces are the reference's bytes" {
   // The read formats are interchange formats, so the text itself is the answer: a graph
   // that reads back correctly but writes a different string is not the same format.
-  for case in @internal.io_cases() {
+  for case in @tests.io_cases() {
     if case.format != "graph6" && case.format != "sparse6" {
       continue
     }
-    let graph = @internal.vector_graph(case.graph)
+    let graph = @tests.vector_graph(case.graph)
     let written = if case.format == "graph6" {
       graph6(graph)
     } else {
@@ -59,7 +59,7 @@ test "the bytes a writer produces are the reference's bytes" {
 
 ///|
 test "what a sparse6 text carries is the graph it came from" {
-  for case in @internal.io_cases() {
+  for case in @tests.io_cases() {
     if case.format != "sparse6" {
       continue
     }

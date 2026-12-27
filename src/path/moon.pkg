@@ -11,4 +11,5 @@ import {
 import {
   "moonbitstack/moonrand",
   "moonbitstack/moonrand/contract",
+  "moonbitstack/moongraph/tests",
 } for "wbtest"

@@ -4,7 +4,7 @@
 
 ///|
 test "the searches cost what the reference's A* costs" {
-  for case in @internal.board_cases() {
+  for case in @tests.board_cases() {
     let grid = Grid::new(case.width, case.height)
     for cell in case.blocked {
       grid.block(grid.x(cell), grid.y(cell))
@@ -31,7 +31,7 @@ test "the searches cost what the reference's A* costs" {
         if !is_walk(grid, route, start, goal) {
           fail(spot + "the jump-point route is not a walk")
         }
-        if !@internal.close(grid.path_cost(route), case.cost) {
+        if !@tests.close(grid.path_cost(route), case.cost) {
           let want = case.cost.to_string()
           let got = grid.path_cost(route).to_string()
           fail(spot + "the jump-point route costs " + got + ", not " + want)
@@ -44,7 +44,7 @@ test "the searches cost what the reference's A* costs" {
         if !is_walk(grid, route, start, goal) {
           fail(spot + "A* returned a route that is not a walk")
         }
-        if !@internal.close(grid.path_cost(route), case.cost) {
+        if !@tests.close(grid.path_cost(route), case.cost) {
           let got = grid.path_cost(route).to_string()
           fail(
             spot + "A*'s route costs " + got + ", not " + case.cost.to_string(),
@@ -54,7 +54,7 @@ test "the searches cost what the reference's A* costs" {
       None => fail(spot + "A* found no route")
     }
     let settled = grid.dijkstra(start)
-    if !@internal.close(settled[goal], case.cost) {
+    if !@tests.close(settled[goal], case.cost) {
       let got = settled[goal].to_string()
       fail(spot + "Dijkstra settles on " + got)
     }
@@ -66,7 +66,7 @@ test "the searches cost what the reference's A* costs" {
 
 ///|
 test "the estimate never overestimates what a route costs" {
-  for case in @internal.board_cases() {
+  for case in @tests.board_cases() {
     let grid = Grid::new(case.width, case.height)
     for cell in case.blocked {
       grid.block(grid.x(cell), grid.y(cell))

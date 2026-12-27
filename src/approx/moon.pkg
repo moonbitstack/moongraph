@@ -7,3 +7,7 @@ import {
   "moonbitstack/moonrand",
   "moonbitstack/moonrand/contract",
 }
+
+import {
+  "moonbitstack/moongraph/tests",
+} for "wbtest"

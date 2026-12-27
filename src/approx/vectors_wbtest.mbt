@@ -1,6 +1,6 @@
 ///|
 test "the vertex cover touches exactly the nodes the reference names" {
-  for case in @internal.approx_cases() {
+  for case in @tests.approx_cases() {
     let graph : @moongraph.Graph[Int32, Unit] = @moongraph.Graph::new(
       directed=case.directed,
     )
@@ -19,8 +19,8 @@ test "the vertex cover touches exactly the nodes the reference names" {
 
 ///|
 test "the exact tour is the cheapest one, and the heuristic is not cheaper" {
-  for case in @internal.tour_cases() {
-    let graph = @internal.vector_graph(case.graph)
+  for case in @tests.tour_cases() {
+    let graph = @tests.vector_graph(case.graph)
     let weight = graph.weights(fn(w) { w })
     let exact = traveling_salesman_exact(graph, start=case.start, weight~)
     // A closed tour: every node once, the start repeated at the end.
@@ -36,7 +36,7 @@ test "the exact tour is the cheapest one, and the heuristic is not cheaper" {
     }
     match tour_length(graph, exact, weight~) {
       Some(length) =>
-        if !@internal.close(length, case.cost) {
+        if !@tests.close(length, case.cost) {
           fail(case.graph.name + ": the exact tour is not the cheapest")
         }
       None => fail(case.graph.name + ": the exact tour has a leg with no route")

@@ -3,3 +3,7 @@ import {
   "moonbitstack/moongraph",
   "moonbitstack/moongraph/internal",
 }
+
+import {
+  "moonbitstack/moongraph/tests",
+} for "wbtest"

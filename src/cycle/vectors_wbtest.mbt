@@ -1,7 +1,7 @@
 ///|
 test "the girth agrees with the reference" {
-  for case in @internal.cycle_cases() {
-    let graph = @internal.vector_graph(case.graph)
+  for case in @tests.cycle_cases() {
+    let graph = @tests.vector_graph(case.graph)
     match girth(graph) {
       Some(value) =>
         if value != case.girth {
@@ -17,8 +17,8 @@ test "the girth agrees with the reference" {
 
 ///|
 test "whether the graph is Eulerian agrees with the reference" {
-  for case in @internal.cycle_cases() {
-    let graph = @internal.vector_graph(case.graph)
+  for case in @tests.cycle_cases() {
+    let graph = @tests.vector_graph(case.graph)
     if is_eulerian(graph) != case.eulerian {
       fail(case.graph.name + ": Eulerian reading differs")
     }

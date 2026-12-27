@@ -1,7 +1,7 @@
 ///|
 test "dijkstra agrees with the reference on every case" {
-  for case in @internal.dijkstra_cases() {
-    let graph = @internal.vector_graph(case.graph)
+  for case in @tests.dijkstra_cases() {
+    let graph = @tests.vector_graph(case.graph)
     let paths = dijkstra(
       graph,
       case.source,
@@ -18,7 +18,7 @@ test "dijkstra agrees with the reference on every case" {
               node.to_string() +
               " where none exists",
             )
-          } else if !@internal.close(value, expected) {
+          } else if !@tests.close(value, expected) {
             fail(case.graph.name + ": node " + node.to_string() + " differs")
           }
         None =>
@@ -32,8 +32,8 @@ test "dijkstra agrees with the reference on every case" {
 
 ///|
 test "bellman_ford agrees with the reference where no edge is negative" {
-  for case in @internal.bellman_ford_cases() {
-    let graph = @internal.vector_graph(case.graph)
+  for case in @tests.bellman_ford_cases() {
+    let graph = @tests.vector_graph(case.graph)
     let paths = bellman_ford(
       graph,
       case.source,
@@ -43,7 +43,7 @@ test "bellman_ford agrees with the reference where no edge is negative" {
       let expected = case.distance[node]
       match paths.distance[node] {
         Some(value) =>
-          if expected < 0.0 || !@internal.close(value, expected) {
+          if expected < 0.0 || !@tests.close(value, expected) {
             fail(case.graph.name + ": node " + node.to_string() + " differs")
           }
         None =>
@@ -57,15 +57,15 @@ test "bellman_ford agrees with the reference where no edge is negative" {
 
 ///|
 test "floyd_warshall agrees with the reference on every pair" {
-  for case in @internal.all_pairs_cases() {
-    let graph = @internal.vector_graph(case.graph)
+  for case in @tests.all_pairs_cases() {
+    let graph = @tests.vector_graph(case.graph)
     let all = floyd_warshall(graph, weight=graph.weights(fn(cost) { cost }))
     for a in 0..<case.graph.nodes {
       for b in 0..<case.graph.nodes {
         let expected = case.distance[a][b]
         match all.distance[a][b] {
           Some(value) =>
-            if expected < 0.0 || !@internal.close(value, expected) {
+            if expected < 0.0 || !@tests.close(value, expected) {
               fail(
                 case.graph.name +
                 ": pair " +
@@ -93,8 +93,8 @@ test "floyd_warshall agrees with the reference on every pair" {
 
 ///|
 test "the Voronoi cells agree with the reference" {
-  for case in @internal.voronoi_cases() {
-    let graph = @internal.vector_graph(case.graph)
+  for case in @tests.voronoi_cases() {
+    let graph = @tests.vector_graph(case.graph)
     let weight = graph.weights(fn(w) { w })
     assert_eq(voronoi(graph, case.centers, weight~), case.cell)
   }

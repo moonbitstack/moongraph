@@ -1,0 +1,5 @@
+// Test vector corpus generated from NetworkX, MiniSat, and reference implementations.
+// Only imported for white-box tests; never linked into production packages.
+import {
+  "moonbitstack/moongraph",
+}

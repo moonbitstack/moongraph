@@ -6,7 +6,7 @@
 /// The flow across a network built from scratch at these capacities: the answer the kept
 /// network has to reproduce without rebuilding anything.
 fn rebuilt(
-  case : @internal.IncrementalCase,
+  case : @tests.IncrementalCase,
   capacities : Array[Double],
 ) -> Double raise @moongraph.Refused {
   let graph : @moongraph.Graph[Unit, Double] = @moongraph.Graph::new(
@@ -31,7 +31,7 @@ fn rebuilt(
 /// Whether every edge carries no more than it holds, no node keeps what it was given, and the
 /// total is what leaves the source.
 fn is_network_flow(
-  case : @internal.IncrementalCase,
+  case : @tests.IncrementalCase,
   net : Flow,
   total : Double,
 ) -> Bool {
@@ -53,17 +53,17 @@ fn is_network_flow(
     if node == case.source || node == case.sink {
       continue
     }
-    if !@internal.close(into[node], out[node]) {
+    if !@tests.close(into[node], out[node]) {
       return false
     }
   }
-  @internal.close(out[case.source] - into[case.source], total) &&
-  @internal.close(into[case.sink] - out[case.sink], total)
+  @tests.close(out[case.source] - into[case.source], total) &&
+  @tests.close(into[case.sink] - out[case.sink], total)
 }
 
 ///|
 test "a kept network answers what the reference answers" {
-  for case in @internal.incremental_cases() {
+  for case in @tests.incremental_cases() {
     let capacities : Array[Double] = case.edges.map(fn(edge) { edge.2 })
     let net = Flow::new(case.nodes)
     for (a, b, capacity) in case.edges {
@@ -71,13 +71,13 @@ test "a kept network answers what the reference answers" {
     }
     let spot = case.name + ": "
     let mut total = net.flow(case.source, case.sink)
-    if !@internal.close(total, case.first) {
+    if !@tests.close(total, case.first) {
       let got = total.to_string()
       fail(
         spot + "the first answer is " + got + ", not " + case.first.to_string(),
       )
     }
-    if !@internal.close(rebuilt(case, capacities), total) {
+    if !@tests.close(rebuilt(case, capacities), total) {
       fail(spot + "a network built from scratch disagrees with the kept one")
     }
     for at in 0..<case.changes.length() {
@@ -87,7 +87,7 @@ test "a kept network answers what the reference answers" {
       capacities[edge] = capacity + extra
       total = total + net.flow(case.source, case.sink)
       let step = at.to_string()
-      if !@internal.close(total, case.after[at]) {
+      if !@tests.close(total, case.after[at]) {
         let got = total.to_string()
         fail(
           spot +
@@ -99,7 +99,7 @@ test "a kept network answers what the reference answers" {
           case.after[at].to_string(),
         )
       }
-      if !@internal.close(rebuilt(case, capacities), total) {
+      if !@tests.close(rebuilt(case, capacities), total) {
         fail(
           spot +
           "after change " +
@@ -118,7 +118,7 @@ test "a kept network answers what the reference answers" {
 
 ///|
 test "the cut a kept network reports holds what the reference's cut holds" {
-  for case in @internal.incremental_cases() {
+  for case in @tests.incremental_cases() {
     let net = Flow::new(case.nodes)
     for (a, b, capacity) in case.edges {
       net.add_edge(a, b, capacity) |> ignore
@@ -137,7 +137,7 @@ test "the cut a kept network reports holds what the reference's cut holds" {
         cut = cut + capacity
       }
     }
-    if !@internal.close(cut, case.cut) {
+    if !@tests.close(cut, case.cut) {
       let got = cut.to_string()
       fail(
         case.name + ": the cut holds " + got + ", not " + case.cut.to_string(),
@@ -167,14 +167,14 @@ fn cost_at(points : Array[(Double, Double)], amount : Double) -> Double {
 
 ///|
 test "the price curve is the reference's cheapest total at every amount" {
-  for case in @internal.cost_flow_cases() {
+  for case in @tests.cost_flow_cases() {
     let net = CostFlow::new(case.nodes)
     for (a, b, capacity, cost) in case.edges {
       net.add_edge(a, b, capacity, cost) |> ignore
     }
     let points = net.slope(case.source, case.sink)
     for (amount, want) in case.curve {
-      if !@internal.close(cost_at(points, amount), want) {
+      if !@tests.close(cost_at(points, amount), want) {
         let spot = case.name + " at " + amount.to_string() + " units: "
         let got = cost_at(points, amount).to_string()
         fail(spot + "the curve says " + got + ", not " + want.to_string())
@@ -185,7 +185,7 @@ test "the price curve is the reference's cheapest total at every amount" {
 
 ///|
 test "a spent cost flow network answers the second question from what is left" {
-  for case in @internal.cost_flow_cases() {
+  for case in @tests.cost_flow_cases() {
     let net = CostFlow::new(case.nodes)
     for (a, b, capacity, cost) in case.edges {
       net.add_edge(a, b, capacity, cost) |> ignore

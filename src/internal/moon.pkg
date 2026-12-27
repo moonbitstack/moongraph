@@ -1,8 +1,6 @@
 // Support code the algorithm packages share: the canonical edge order a walk
-// uses when two answers are equally good, the heap and disjoint-set entries the
-// families pass between moonstl and the graph, and the vectors the tests
-// replay. Not part of the documented surface: an algorithm package imports it,
-// a caller never does.
+// uses when two answers are equally good, and the disjoint-set helper passed
+// between moonstl and the graph. Not part of the documented surface.
 import {
   "moonbitstack/moongraph",
   "moonbitstack/moonstl",

@@ -3,9 +3,11 @@ package "moonbitstack/moongraph"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonknob",
 }
 
 // Values
+pub let graph_limits : GraphLimits
 
 // Errors
 #derive(Eq, @debug.Debug)
@@ -148,6 +150,19 @@ pub fn[N, E] Graph::with_capacity(nodes? : Int32, edges? : Int32, directed? : Bo
 pub impl[N, E] Inbound for Graph[N, E]
 pub impl[N, E] Topology for Graph[N, E]
 
+#derive(Eq, @debug.Debug)
+pub(all) struct GraphLimits {
+  rounds : Int32
+  tolerance : Double
+  damping : Double
+  resolution : Double
+}
+pub fn GraphLimits::equal(Self, Self) -> Bool
+pub fn GraphLimits::not_equal(Self, Self) -> Bool
+pub fn GraphLimits::resolve(config? : Self, rounds? : Int32, tolerance? : Double, damping? : Double, resolution? : Double, wins? : @moonknob.Wins) -> Self
+pub fn GraphLimits::to_repr(Self) -> @debug.Repr
+pub impl @moonknob.Mergeable for GraphLimits
+
 pub struct Keyed[K, N, E] {
   graph : Graph[N, E]
   index : Map[K, Int32]
@@ -255,11 +270,13 @@ pub fn[N, E] StableGraph::is_vacant(Self[N, E], Int32) -> Bool
 pub fn[N, E] StableGraph::neighbors(Self[N, E], Int32) -> ArrayView[Int32]
 pub fn[N, E] StableGraph::new(directed? : Bool) -> Self[N, E]
 pub fn[N, E] StableGraph::node_count(Self[N, E]) -> Int32
+#alias("_[_]")
 pub fn[N, E] StableGraph::node_data(Self[N, E], Int32) -> N
 pub fn[N, E] StableGraph::nodes(Self[N, E]) -> Iter[Int32]
 pub fn[N, E] StableGraph::remove_edge(Self[N, E], Int32) -> Unit
 pub fn[N, E] StableGraph::remove_node(Self[N, E], Int32) -> Unit
 pub fn[N, E] StableGraph::set_edge_data(Self[N, E], Int32, E) -> Unit
+#alias("_[_]=_")
 pub fn[N, E] StableGraph::set_node_data(Self[N, E], Int32, N) -> Unit
 pub fn[N, E] StableGraph::slot_count(Self[N, E]) -> Int32
 pub fn[N, E] StableGraph::slot_data(Self[N, E], Int32) -> N

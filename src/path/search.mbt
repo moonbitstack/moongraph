@@ -204,10 +204,11 @@ pub fn[G : @moongraph.Topology] ucs(
   let dist : Array[Double?] = Array::make(ni, None)
   let prev : Array[Int32?] = Array::make(ni, None)
   let done = Array::make(ni, false)
-  let heap : Array[(Double, Int32)] = [(0.0, source)]
+  let heap = @moonstl.PairingHeap::new_by(cmp=@internal.entry_cmp)
+  heap.insert((0.0, source)) |> ignore
   dist[source.to_int()] = Some(0.0)
-  while heap.length() > 0 {
-    let (du, u) = search_heap_pop(heap)
+  while !heap.is_empty() {
+    let (du, u) = heap.pop().unwrap()
     let ui = u.to_int()
     if done[ui] {
       continue
@@ -234,7 +235,7 @@ pub fn[G : @moongraph.Topology] ucs(
       if better {
         dist[vi] = Some(nd)
         prev[vi] = Some(u)
-        search_heap_push(heap, (nd, v))
+        heap.insert((nd, v)) |> ignore
       }
     }
   }
@@ -319,54 +320,4 @@ pub fn[G : @moongraph.Topology] ida_star(
     bound = t
   }
   None
-}
-
-///|
-fn search_heap_push(
-  heap : Array[(Double, Int32)],
-  item : (Double, Int32),
-) -> Unit {
-  heap.push(item)
-  let mut i = heap.length() - 1
-  while i > 0 {
-    let p = (i - 1) / 2
-    if @internal.entry_cmp(heap[i], heap[p]) < 0 {
-      let tmp = heap[i]
-      heap[i] = heap[p]
-      heap[p] = tmp
-      i = p
-    } else {
-      break
-    }
-  }
-}
-
-///|
-fn search_heap_pop(heap : Array[(Double, Int32)]) -> (Double, Int32) {
-  let top = heap[0]
-  let last = heap.pop().unwrap()
-  if heap.length() > 0 {
-    heap[0] = last
-    let mut i = 0
-    let len = heap.length()
-    while true {
-      let l = i * 2 + 1
-      let r = i * 2 + 2
-      let mut best = i
-      if l < len && @internal.entry_cmp(heap[l], heap[best]) < 0 {
-        best = l
-      }
-      if r < len && @internal.entry_cmp(heap[r], heap[best]) < 0 {
-        best = r
-      }
-      if best == i {
-        break
-      }
-      let tmp = heap[i]
-      heap[i] = heap[best]
-      heap[best] = tmp
-      i = best
-    }
-  }
-  top
 }

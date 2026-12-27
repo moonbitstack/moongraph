@@ -46,6 +46,8 @@ pub fn min_flow_bounds(Int32, Int32, Int32, Array[BoundedEdge]) -> (Double, Arra
 
 pub fn[G : @moongraph.Topology] min_node_cut(G) -> Array[Int32]
 
+pub fn network_simplex(Int32, Array[Double], Array[FlowArc]) -> MinCostResult
+
 pub fn[G : @moongraph.Topology] node_connectivity(G) -> Int32
 
 pub fn[G : @moongraph.Topology] node_connectivity_pair(G, Int32, Int32) -> Int32
@@ -53,6 +55,8 @@ pub fn[G : @moongraph.Topology] node_connectivity_pair(G, Int32, Int32) -> Int32
 pub fn[G : @moongraph.Topology] node_disjoint_paths(G, Int32, Int32) -> Array[Array[Int32]]
 
 pub fn[G : @moongraph.Topology] split_network(G, Int32, Int32) -> Network
+
+pub fn verify_min_cost_flow(Int32, Array[Double], Array[FlowArc], MinCostResult, tol? : Double) -> Bool
 
 // Errors
 
@@ -64,6 +68,14 @@ pub(all) struct BoundedEdge {
   upper : Double
 }
 
+pub(all) struct FlowArc {
+  from : Int32
+  to : Int32
+  low : Double
+  high : Double
+  cost : Double
+}
+
 pub(all) enum FlowMethod {
   Dinitz
   PushRelabel
@@ -73,6 +85,13 @@ pub(all) enum FlowMethod {
   FordFulkerson
   Isap
   Hlpp
+}
+
+pub(all) struct MinCostResult {
+  cost : Double
+  flows : Array[Double]
+  potentials : Array[Double]
+  feasible : Bool
 }
 
 pub struct Network {
@@ -101,6 +120,24 @@ pub fn Network::residual_forward(Self, Int32) -> Double
 pub fn Network::shift(Self, Int32, Int32, (Int32) -> Double) -> Double
 pub fn Network::solve(Self, Int32, Int32, FlowMethod) -> Unit raise @moongraph.Refused
 pub fn Network::source_side(Self, Int32) -> Array[Bool]
+
+pub struct NetworkSimplex {
+  n : Int32
+  root : Int32
+  cap : Array[Double]
+  cost : Array[Double]
+  from : Array[Int32]
+  to : Array[Int32]
+  flow : Array[Double]
+  state : Array[Int32]
+  parent : Array[Int32]
+  pred_arc : Array[Int32]
+  depth : Array[Int32]
+  thread : Array[Int32]
+  rev_thread : Array[Int32]
+  pot : Array[Double]
+  arc_count : Int32
+}
 
 // Type aliases
 

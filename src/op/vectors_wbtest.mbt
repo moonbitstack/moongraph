@@ -1,5 +1,5 @@
 ///|
-fn of(c : @internal.WeightedCase) -> @moongraph.Graph[Int32, Unit] {
+fn of(c : @tests.WeightedCase) -> @moongraph.Graph[Int32, Unit] {
   let graph : @moongraph.Graph[Int32, Unit] = @moongraph.Graph::new(
     directed=c.directed,
   )
@@ -14,7 +14,7 @@ fn of(c : @internal.WeightedCase) -> @moongraph.Graph[Int32, Unit] {
 
 ///|
 test "the size of a graph operation agrees with the reference" {
-  for case in @internal.op_cases() {
+  for case in @tests.op_cases() {
     let graph = of(case.graph)
     let partner = of(case.partner)
     let result : @moongraph.Graph[Int32, Unit] = match case.name {

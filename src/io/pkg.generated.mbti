@@ -8,6 +8,8 @@ import {
 // Values
 pub fn[G : @moongraph.Topology] adjacency_list(G) -> String
 
+pub fn[G : @moongraph.Topology] dot(G, name? : String, node_attr? : (Int32) -> Map[String, String], edge_attr? : (Int32) -> Map[String, String]) -> String
+
 pub fn[G : @moongraph.Topology] edge_list(G, data? : Bool) -> String
 
 pub fn[G : @moongraph.Topology] gml(G) -> String
@@ -19,6 +21,8 @@ pub fn[G : @moongraph.Topology] graphson(G) -> String
 pub fn[G : @moongraph.Topology] pajek(G) -> String
 
 pub fn parse_adjacency(StringView, directed? : Bool) -> @moongraph.Graph[Unit, Unit] raise @moongraph.Refused
+
+pub fn parse_dot(StringView) -> DotGraph raise @moongraph.Refused
 
 pub fn parse_edges(StringView, directed? : Bool) -> @moongraph.Graph[Unit, Double] raise @moongraph.Refused
 
@@ -39,6 +43,13 @@ pub fn[G : @moongraph.Topology] text(G) -> String
 // Errors
 
 // Types and methods
+pub(all) struct DotGraph {
+  directed : Bool
+  name : String
+  graph : @moongraph.Graph[String, Map[String, String]]
+  node_attrs : Array[Map[String, String]]
+  clusters : Map[String, Array[Int32]]
+}
 
 // Type aliases
 

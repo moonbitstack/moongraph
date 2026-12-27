@@ -1,14 +1,14 @@
 ///|
 test "the maximum flow value agrees with the reference" {
-  for case in @internal.flow_cases() {
-    let graph = @internal.vector_graph(case.graph)
+  for case in @tests.flow_cases() {
+    let graph = @tests.vector_graph(case.graph)
     let value = max_flow_value(
       graph,
       case.source,
       case.sink,
       capacity=graph.weights(fn(cost) { cost }),
     )
-    if !@internal.close(value, case.value) {
+    if !@tests.close(value, case.value) {
       fail(case.graph.name + ": flow value differs")
     }
   }
@@ -25,8 +25,8 @@ test "every method answers the reference's value" {
     ShortestAugmenting,
     BoykovKolmogorov,
   ]
-  for case in @internal.flow_cases() {
-    let graph = @internal.vector_graph(case.graph)
+  for case in @tests.flow_cases() {
+    let graph = @tests.vector_graph(case.graph)
     for solver in methods {
       let value = max_flow(
           graph,
@@ -35,7 +35,7 @@ test "every method answers the reference's value" {
           capacity=graph.weights(fn(cost) { cost }),
           kind=solver,
         ).value
-      if !@internal.close(value, case.value) {
+      if !@tests.close(value, case.value) {
         fail(case.graph.name + ": a method answers a different flow")
       }
     }

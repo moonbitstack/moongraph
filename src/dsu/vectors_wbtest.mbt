@@ -4,7 +4,7 @@
 
 ///|
 test "the forest agrees with the reference at every merge" {
-  for case in @internal.dsu_cases() {
+  for case in @tests.dsu_cases() {
     let forest = Dsu::new(case.nodes)
     if forest.length() != case.nodes || forest.count() != case.nodes {
       fail(case.name + ": a fresh forest is not one piece per number")
@@ -52,7 +52,7 @@ fn together(groups : Array[Array[Int32]], a : Int32, b : Int32) -> Bool {
 
 ///|
 test "the same question is answered from the reference's partition" {
-  for case in @internal.dsu_cases() {
+  for case in @tests.dsu_cases() {
     let forest = Dsu::new(case.nodes)
     for (a, b) in case.merges {
       forest.union(a, b) |> ignore
@@ -70,7 +70,7 @@ test "the same question is answered from the reference's partition" {
 
 ///|
 test "the representatives are a reading of the same partition" {
-  for case in @internal.dsu_cases() {
+  for case in @tests.dsu_cases() {
     let forest = Dsu::new(case.nodes)
     for (a, b) in case.merges {
       forest.union(a, b) |> ignore

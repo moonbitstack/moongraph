@@ -3,9 +3,14 @@ package "moonbitstack/moongraph/centrality"
 
 import {
   "moonbitstack/moongraph",
+  "moonbitstack/moonrand/contract",
 }
 
 // Values
+pub fn[G : @moongraph.Topology] acl_local_cluster(G, seed_node~ : Int32, alpha? : Double, eps? : Double) -> (Array[Int32], Double)
+
+pub fn[G : @moongraph.Topology] approx_betweenness(G, samples~ : Int32, rng~ : &@contract.Rng) -> @moongraph.Scores
+
 pub fn[G : @moongraph.Topology] betweenness_centrality(G) -> @moongraph.Scores
 
 pub fn[G : @moongraph.Topology] closeness_centrality(G) -> @moongraph.Scores
@@ -28,7 +33,7 @@ pub fn[G : @moongraph.Topology] katz(G, alpha? : Double, beta? : Double, iterati
 
 pub fn[G : @moongraph.Topology] load_centrality(G) -> @moongraph.Scores
 
-pub fn[G : @moongraph.Topology] pagerank(G, damping? : Double, iterations? : Int32, tolerance? : Double) -> @moongraph.Scores
+pub fn[G : @moongraph.Topology] pagerank(G, damping? : Double, iterations? : Int32, tolerance? : Double, personalization? : Array[Double]) -> @moongraph.Scores
 
 pub fn[G : @moongraph.Topology] subgraph_centrality(G) -> @moongraph.Scores
 

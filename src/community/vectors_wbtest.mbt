@@ -1,7 +1,7 @@
 ///|
 test "the k-clique partition agrees with the reference" {
-  for case in @internal.community_cases() {
-    let graph = @internal.vector_graph(case.graph)
+  for case in @tests.community_cases() {
+    let graph = @tests.vector_graph(case.graph)
     let partition = k_clique_communities(graph, 2)
     if partition.count != case.blocks {
       fail(case.graph.name + ": community block count differs")

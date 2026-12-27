@@ -1,6 +1,6 @@
 ///|
 test "the graphical and multigraphical tests agree with the reference" {
-  for case in @internal.struct_cases() {
+  for case in @tests.struct_cases() {
     let holds : Bool = if case.kind == "graphical" {
       is_graphical(case.degrees)
     } else {
@@ -14,7 +14,7 @@ test "the graphical and multigraphical tests agree with the reference" {
 
 ///|
 test "the digraphical test agrees with the reference" {
-  for case in @internal.digraphical_cases() {
+  for case in @tests.digraphical_cases() {
     if is_digraphical(case.degrees) != case.holds {
       fail("digraphical reading differs")
     }

@@ -6,17 +6,33 @@ import {
 }
 
 // Values
+pub fn[G : @moongraph.Topology] automorphism_generators(G, limit? : Int32) -> Array[Array[Int32]]
+
+pub fn[G : @moongraph.Topology] canonical_certificate(G) -> CanonicalCert
+
+pub fn[G : @moongraph.Topology] canonical_label(G) -> Array[Int32]
+
 pub fn[G : @moongraph.Topology] could_be_isomorphic(G, G) -> Bool
 
 pub fn[G : @moongraph.Topology] fast_could_be_isomorphic(G, G) -> Bool
 
 pub fn[G : @moongraph.Topology] is_isomorphic(G, G) -> Bool
 
+pub fn[P : @moongraph.Topology, T : @moongraph.Topology] monomorphism(P, T, node_eq? : (Int32, Int32) -> Bool, edge_eq? : (Int32, Int32) -> Bool) -> @moongraph.Mapping?
+
+pub fn[P : @moongraph.Topology, T : @moongraph.Topology] subgraph_mapping(P, T, induced? : Bool, node_eq? : (Int32, Int32) -> Bool, edge_eq? : (Int32, Int32) -> Bool) -> @moongraph.Mapping?
+
+pub fn[P : @moongraph.Topology, T : @moongraph.Topology] subgraph_mappings(P, T, induced? : Bool, node_eq? : (Int32, Int32) -> Bool, edge_eq? : (Int32, Int32) -> Bool, limit? : Int32) -> Array[@moongraph.Mapping]
+
 pub fn[G : @moongraph.Topology] vf2_mapping(G, G) -> @moongraph.Mapping?
 
 // Errors
 
 // Types and methods
+pub(all) struct CanonicalCert {
+  labeling : Array[Int32]
+  signature : String
+}
 
 // Type aliases
 

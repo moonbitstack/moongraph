@@ -1,6 +1,6 @@
 ///|
 test "whether two graphs match agrees with the reference" {
-  for case in @internal.iso_cases() {
+  for case in @tests.iso_cases() {
     let a : @moongraph.Graph[Int32, Unit] = @moongraph.Graph::from_edges(
       case.a,
       node=0,

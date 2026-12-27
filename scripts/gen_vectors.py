@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate src/internal/vectors.mbt from a reference implementation.
+"""Generate src/tests/vectors.g.mbt from a reference implementation.
 
 The graphs are fixed here, the answers come from NetworkX 3.7, and the emitted file is what the
 tests replay. Nothing about the library is decided here: this script only records what an
@@ -31,7 +31,7 @@ from networkx.algorithms import triads as nx_triads
 from networkx.readwrite import graph6 as nx_g6
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "src" / "internal" / "vectors.mbt"
+OUT = ROOT / "src" / "tests" / "vectors.g.mbt"
 
 # (name, directed, nodes, arcs as (from, to, weight))
 GRAPHS = [

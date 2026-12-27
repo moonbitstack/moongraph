@@ -1,6 +1,6 @@
 ///|
 test "the transitive reduction agrees with the reference" {
-  for case in @internal.dag_cases() {
+  for case in @tests.dag_cases() {
     let graph : @moongraph.Graph[Int32, Unit] = @moongraph.Graph::new(
       directed=true,
     )
@@ -28,7 +28,7 @@ test "the transitive reduction agrees with the reference" {
 
 ///|
 test "the longest route of a dag agrees with the reference" {
-  for case in @internal.dag_cases() {
+  for case in @tests.dag_cases() {
     let graph : @moongraph.Graph[Int32, Unit] = @moongraph.Graph::new(
       directed=true,
     )

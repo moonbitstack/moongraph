@@ -52,6 +52,8 @@ pub fn[G : @moongraph.Topology] k_shell(G, Int32) -> Array[Int32]
 
 pub fn[G : @moongraph.Topology] k_truss(G, Int32) -> Array[Int32]
 
+pub fn[G : @moongraph.Topology] kuratowski_subgraph(G) -> Array[(Int32, Int32)]?
+
 pub fn[G : @moongraph.Topology] minimal_d_separator(G, Array[Int32], Array[Int32]) -> Array[Int32]?
 
 pub fn[G : @moongraph.Topology + @moongraph.Inbound] moral_graph(G) -> @moongraph.Graph[Int32, Unit]

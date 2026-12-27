@@ -2,6 +2,7 @@
 package "moonbitstack/moongraph/tree"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moongraph",
   "moonbitstack/moonrand/contract",
 }
@@ -22,6 +23,8 @@ pub fn[G : @moongraph.Topology] euler_tour(G, Int32) -> (Array[Int32], Array[Int
 pub fn from_nested(Nested) -> (@moongraph.Graph[Int32, Unit], Int32)
 
 pub fn from_prufer(Array[Int32]) -> @moongraph.Graph[Int32, Unit]
+
+pub fn[G : @moongraph.Topology] is_valid_tree_decomp(G, TreeDecomp) -> Bool
 
 pub fn[G : @moongraph.Topology] lca_offline(G, Int32, Array[(Int32, Int32)]) -> Array[Int32] raise @moongraph.Refused
 
@@ -51,6 +54,8 @@ pub fn[G : @moongraph.Topology] subtree_sizes(G, Int32) -> Array[Int32] raise @m
 
 pub fn[G : @moongraph.Topology] to_nested(G, Int32) -> Nested raise @moongraph.Refused
 
+pub fn to_nice_tree_decomp(TreeDecomp) -> NiceTreeDecomp
+
 pub fn[G : @moongraph.Topology] tree_center(G) -> Array[Int32] raise @moongraph.Refused
 
 pub fn[G : @moongraph.Topology] tree_centroid(G) -> Array[Int32] raise @moongraph.Refused
@@ -60,6 +65,8 @@ pub fn[G : @moongraph.Topology] tree_depth(G, Int32) -> Array[Int32] raise @moon
 pub fn[G : @moongraph.Topology] tree_diameter(G, weight? : (Int32) -> Double) -> (Int32, Int32, Double) raise @moongraph.Refused
 
 pub fn[G1 : @moongraph.Topology, G2 : @moongraph.Topology] tree_isomorphic(G1, Int32, G2, Int32) -> Bool raise @moongraph.Refused
+
+pub fn[G : @moongraph.Topology] treewidth_decompose(G, order? : ElimOrder) -> TreeDecomp
 
 pub fn[G : @moongraph.Topology] virtual_tree(G, Int32, Array[Int32]) -> (Array[Int32], Array[(Int32, Int32, Int32)]) raise @moongraph.Refused
 
@@ -71,6 +78,13 @@ pub(all) struct CentroidTree {
   parent : Array[Int32]
   children : Array[Array[Int32]]
   depth : Array[Int32]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ElimOrder {
+  MinFill
+  MinDegree
+  MaxCardinality
 }
 
 pub struct Hld {
@@ -98,15 +112,53 @@ pub fn Lca::depth(Self, Int32) -> Int32
 pub fn[G : @moongraph.Topology] Lca::new(G, Int32) -> Self raise @moongraph.Refused
 pub fn Lca::of(Self, Int32, Int32) -> Int32?
 
+pub struct LinkCutTree[V] {
+  parent : Array[Int32]
+  left : Array[Int32]
+  right : Array[Int32]
+  rev : Array[Bool]
+  val : Array[V]
+  agg : Array[V]
+  combine : (V, V) -> V
+}
+pub fn[V] LinkCutTree::connected(Self[V], Int32, Int32) -> Bool
+pub fn[V] LinkCutTree::cut(Self[V], Int32, Int32) -> Bool
+pub fn[V] LinkCutTree::evert(Self[V], Int32) -> Unit
+pub fn[V] LinkCutTree::find_root(Self[V], Int32) -> Int32
+pub fn[V] LinkCutTree::get(Self[V], Int32) -> V
+pub fn[V] LinkCutTree::lca(Self[V], Int32, Int32) -> Int32?
+pub fn[V] LinkCutTree::link(Self[V], Int32, Int32) -> Bool
+pub fn[V] LinkCutTree::new(Int32, V, (V, V) -> V) -> Self[V]
+pub fn[V] LinkCutTree::path_aggregate(Self[V], Int32, Int32) -> V?
+pub fn[V] LinkCutTree::set(Self[V], Int32, V) -> Unit
+
 pub(all) enum Nested {
   Leaf(node~ : Int32)
   Branch(children~ : Array[Nested])
+}
+
+pub(all) enum NiceNode {
+  Leaf(bag~ : Int32)
+  Introduce(child~ : Int32, vertex~ : Int32, bag~ : Array[Int32])
+  Forget(child~ : Int32, vertex~ : Int32, bag~ : Array[Int32])
+  Join(left~ : Int32, right~ : Int32, bag~ : Array[Int32])
+}
+
+pub(all) struct NiceTreeDecomp {
+  root : Int32
+  nodes : Array[NiceNode]
 }
 
 pub(all) enum SpanningMethod {
   Kruskal
   Prim
   Boruvka
+}
+
+pub(all) struct TreeDecomp {
+  width : Int32
+  bags : Array[Array[Int32]]
+  tree : Array[(Int32, Int32)]
 }
 
 pub struct TreeDiff {

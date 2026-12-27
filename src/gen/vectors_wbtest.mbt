@@ -1,6 +1,6 @@
 ///|
 test "the named generators produce the graphs the reference records" {
-  for case in @internal.gen_cases() {
+  for case in @tests.gen_cases() {
     let graph : @moongraph.Graph[Int32, Unit] = match case.name {
       "complete" => complete(case.size, directed=false)
       "path" => path(case.size, directed=false)

@@ -2,7 +2,27 @@
 package "moonbitstack/moongraph/laws"
 
 // Values
+pub fn law_bipartite_planar_bound(Int32, Int32) -> Bool
+
 pub fn law_directed_edge_count_nonneg(Int32, Int32) -> Bool
+
+pub fn law_flow_conservation(Int32, Int32) -> Bool
+
+pub fn law_forest_edge_bound(Int32, Int32, Int32) -> Bool
+
+pub fn law_matching_size_bound(Int32, Int32) -> Bool
+
+pub fn law_matching_vertex_cover_duality(Int32, Int32) -> Bool
+
+pub fn law_maxflow_mincut_weak_duality(Int32, Int32) -> Bool
+
+pub fn law_planar_euler_bound(Int32, Int32) -> Bool
+
+pub fn law_shortest_path_triangle(Int32, Int32, Int32) -> Bool
+
+pub fn law_tree_edge_identity(Int32, Int32) -> Bool
+
+pub fn law_treewidth_bound(Int32, Int32) -> Bool
 
 pub fn law_undirected_handshake_even(Int32) -> Bool
 

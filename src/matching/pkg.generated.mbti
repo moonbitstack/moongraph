@@ -36,13 +36,24 @@ pub fn[G : @moongraph.Topology] matching_maximum(G, weight? : (Int32) -> Double)
 
 pub fn[G : @moongraph.Topology] matching_min_weight(G, weight~ : (Int32) -> Double) -> @moongraph.Matching raise @moongraph.Refused
 
+pub fn[G : @moongraph.Topology] max_weight_matching(G, weight? : (Int32) -> Double, max_cardinality? : Bool) -> WeightedMatchResult
+
+pub fn[G : @moongraph.Topology] min_weight_matching(G, weight? : (Int32) -> Double) -> WeightedMatchResult
+
 pub fn stable_marriage(Array[Array[Int32]], Array[Array[Int32]]) -> Array[Int32] raise @moongraph.Refused
+
+pub fn[G : @moongraph.Topology] verify_weight_matching(G, WeightedMatchResult, weight? : (Int32) -> Double, tol? : Double) -> Bool
 
 pub fn[G : @moongraph.Topology] vertex_cover_bipartite(G) -> Array[Int32]
 
 // Errors
 
 // Types and methods
+pub(all) struct WeightedMatchResult {
+  pairs : Array[(Int32, Int32)]
+  weight : Double
+  dual : Array[Double]
+}
 
 // Type aliases
 

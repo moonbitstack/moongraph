@@ -10,7 +10,7 @@ test "the average path length of a path has the closed form" {
     }
     // On a path the average over the pairs is (n+1)/3, whatever the length.
     let wanted = (n + 1).to_double() / 3.0
-    if !@internal.close(average_path_length(g), wanted) {
+    if !@tests.close(average_path_length(g), wanted) {
       fail("a path of " + n.to_string() + " has the wrong average length")
     }
   }
