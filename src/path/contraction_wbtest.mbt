@@ -81,13 +81,7 @@ test "every pair costs what Dijkstra says, undirected" {
             assert_eq(route[route.length() - 1], target)
             assert_eq(walk_cost(graph, route), paths.distance[target])
           }
-          None =>
-            fail(
-              "no route from " +
-              source.to_string() +
-              " to " +
-              target.to_string(),
-            )
+          None => assert_eq(paths.distance[target], None)
         }
       }
     }
